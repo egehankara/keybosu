@@ -5,6 +5,10 @@ using System.Linq;
 using NUnit.Framework;
 using osu.Framework.Allocation;
 using osu.Framework.Graphics;
+using osu.Framework.Graphics.Cursor;
+using osu.Framework.Graphics.UserInterface;
+using osu.Game.Graphics.Sprites;
+using osu.Game.Graphics.UserInterfaceV2;
 using osu.Framework.Testing;
 using osu.Game.Overlays;
 using osu.Game.Overlays.Settings;
@@ -26,7 +30,11 @@ namespace osu.Game.Rulesets.Keyboard.Tests
         [Test]
         public void TestSettingsUseTheCurrentDesign()
         {
-            AddStep("show settings", () => Child = section = new KeyboardSettingsSubsection(new KeyboardRuleset()));
+            AddStep("show settings", () => Child = new PopoverContainer
+            {
+                RelativeSizeAxes = Axes.Both,
+                Child = section = new KeyboardSettingsSubsection(new KeyboardRuleset()) { Width = 0.4f },
+            });
             AddUntilStep("loaded", () => section.IsLoaded);
             AddAssert("fifteen settings in osu!'s current settings style", () => section.ChildrenOfType<SettingsItemV2>().Count() == 15);
             AddAssert("four colour settings", () => section.ChildrenOfType<FormColour>().Count() == 4);
@@ -38,7 +46,11 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             AddStep("pick a red key colour", () => section.ChildrenOfType<FormColour>().First().Current.Value = Colour4.Red);
             AddUntilStep("the preview shows it at once", () => section.ChildrenOfType<KeyboardPreview>().Single().Style.Fill.ToHex() == "#FF0000");
             AddStep("open the colour picker", () => section.ChildrenOfType<FormColour>().First().TriggerClick());
-            AddAssert("the picker is open", () => section.ChildrenOfType<FormColour>().First().Expanded);
+            AddUntilStep("the picker is open", () => section.ChildrenOfType<FormColour>().First().Expanded);
+            AddUntilStep("it opens to the right of the settings", () => this.ChildrenOfType<Popover>().Single().PopoverAnchor.HasFlag(Anchor.x0) &&
+                this.ChildrenOfType<OsuColourPicker>().Single().ScreenSpaceDrawQuad.TopLeft.X >= section.ChildrenOfType<FormColour>().First().ScreenSpaceDrawQuad.TopRight.X);
+            AddAssert("the rows below did not move", () => section.ChildrenOfType<FormColour>().First().DrawHeight < 60);
+            AddAssert("settings are grouped under four titles", () => section.ChildrenOfType<OsuSpriteText>().Count(t => t.Font.Size == 18) == 4);
             AddStep("reset the key colour", () => section.ChildrenOfType<FormColour>().First().SetDefault());
             AddUntilStep("the preview is back to the default look", () => section.ChildrenOfType<KeyboardPreview>().Single().Style == KeyStyle.DEFAULT);
             AddStep("make the keys red again", () => section.ChildrenOfType<FormColour>().First().Current.Value = Colour4.Red);

@@ -6,7 +6,9 @@ using System.Collections.Generic;
 using osu.Framework.Allocation;
 using osu.Framework.Bindables;
 using osu.Framework.Graphics;
+using osu.Framework.Extensions;
 using osu.Framework.Graphics.Containers;
+using osu.Framework.Graphics.Cursor;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.UserInterface;
 using osu.Framework.Input.Events;
@@ -20,10 +22,11 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
 {
     /// <summary>
     /// One colour setting in osu!'s current settings style: a caption with a swatch of the colour on the right.
-    /// Clicking it opens osu!'s colour picker (hue, saturation, hex and a palette) right under it; clicking again closes it.
+    /// Clicking it opens osu!'s colour picker (hue, saturation, hex and a palette) in a popover to the right of the settings,
+    /// so the rows below don't move. Clicking outside closes it.
     /// The picker has no opacity control, so the colour keeps the opacity it already had.
     /// </summary>
-    public partial class FormColour : CompositeDrawable, IFormControl, IHasCurrentValue<Colour4>
+    public partial class FormColour : CompositeDrawable, IFormControl, IHasCurrentValue<Colour4>, IHasPopover
     {
         public LocalisableString Caption { get; init; }
 
@@ -53,14 +56,14 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
         public IEnumerable<LocalisableString> FilterTerms => new[] { Caption, HintText };
 
         /// <summary>Whether the colour picker is open.</summary>
-        public bool Expanded => picker.State.Value == Visibility.Visible;
+        public bool Expanded => popover?.State.Value == Visibility.Visible;
 
         private const float swatch_size = 30;
 
         private Container header = null!;
         private Box swatch = null!;
         private OsuSpriteText hexText = null!;
-        private PickerContainer picker = null!;
+        private ColourPopover? popover;
         private FormControlBackground background = null!;
 
         public FormColour()
@@ -75,16 +78,12 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             InternalChildren = new Drawable[]
             {
                 background = new FormControlBackground(),
-                new FillFlowContainer
+                new Container
                 {
                     RelativeSizeAxes = Axes.X,
                     AutoSizeAxes = Axes.Y,
-                    Direction = FillDirection.Vertical,
                     Padding = new MarginPadding(9),
-                    Spacing = new Vector2(0, 9),
-                    Children = new Drawable[]
-                    {
-                        header = new Container
+                    Child = header = new Container
                         {
                             RelativeSizeAxes = Axes.X,
                             Height = swatch_size,
@@ -132,8 +131,6 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                                 },
                             },
                         },
-                        picker = new PickerContainer(),
-                    },
                 },
             };
         }
@@ -142,27 +139,14 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
         {
             base.LoadComplete();
 
-            picker.Picker.Suggestions.BindTo(Suggestions);
 
             Current.BindValueChanged(e =>
             {
                 swatch.Colour = e.NewValue;
                 hexText.Text = e.NewValue.ToHex();
 
-                var opaque = e.NewValue.Opacity(1);
-                if (picker.Picker.Current.Value != opaque)
-                    picker.Picker.Current.Value = opaque;
-
                 ValueChanged?.Invoke();
             }, true);
-
-            picker.Picker.Current.BindValueChanged(e =>
-            {
-                // The picker only knows opaque colours: keep the opacity this setting already has.
-                var withOpacity = e.NewValue.Opacity(Current.Value.A);
-                if (!Current.Disabled && Current.Value != withOpacity)
-                    Current.Value = withOpacity;
-            });
 
             Current.BindDisabledChanged(disabled => background.VisualStyle = disabled ? VisualStyle.Disabled : VisualStyle.Normal, true);
         }
@@ -172,7 +156,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             if (Current.Disabled)
                 return false;
 
-            picker.ToggleVisibility();
+            this.ShowPopover();
             return true;
         }
 
@@ -189,32 +173,28 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             base.OnHoverLost(e);
         }
 
-        private partial class PickerContainer : VisibilityContainer
+        public Popover GetPopover() => popover = new ColourPopover(this);
+
+        private partial class ColourPopover : OsuPopover
         {
-            public readonly OsuColourPicker Picker;
-
-            public PickerContainer()
+            public ColourPopover(FormColour owner)
+                : base(false)
             {
-                RelativeSizeAxes = Axes.X;
-                AutoSizeAxes = Axes.Y;
-                AutoSizeDuration = 200;
-                AutoSizeEasing = Easing.OutQuint;
+                // To the right of the row: the settings panel sits on the left of the screen, so there is room there.
+                AllowableAnchors = new[] { Anchor.CentreRight, Anchor.TopRight, Anchor.BottomRight };
 
-                Child = Picker = new OsuColourPicker
+                OsuColourPicker picker;
+                Child = picker = new OsuColourPicker { Current = { Value = owner.Current.Value.Opacity(1) } };
+                picker.Suggestions.BindTo(owner.Suggestions);
+
+                picker.Current.BindValueChanged(e =>
                 {
-                    Anchor = Anchor.TopCentre,
-                    Origin = Anchor.TopCentre,
-                };
+                    // The picker only knows opaque colours: keep the opacity this setting already has.
+                    var withOpacity = e.NewValue.Opacity(owner.Current.Value.A);
+                    if (!owner.Current.Disabled && owner.Current.Value != withOpacity)
+                        owner.Current.Value = withOpacity;
+                });
             }
-
-            protected override void PopIn() => this.FadeIn(200, Easing.OutQuint);
-
-            protected override void PopOut() => this.FadeOut(200, Easing.OutQuint);
-
-            // Clicks inside the open picker are for the picker: they must not reach the row and close it.
-            protected override bool OnClick(ClickEvent e) => true;
-
-            public override bool IsPresent => State.Value == Visibility.Visible || base.IsPresent;
         }
     }
 }

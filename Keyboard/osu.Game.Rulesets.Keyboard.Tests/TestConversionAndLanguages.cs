@@ -355,13 +355,15 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             nameof(KeyboardStrings.KeySkinName), nameof(KeyboardStrings.KeySkinNamePlaceholder),
             nameof(KeyboardStrings.SaveKeySkin), nameof(KeyboardStrings.DeleteKeySkin),
             nameof(KeyboardStrings.DefaultKeySkin),
+            nameof(KeyboardStrings.SectionKeyboard), nameof(KeyboardStrings.SectionKeyLook),
+            nameof(KeyboardStrings.SectionGameplay), nameof(KeyboardStrings.SectionSupport),
         };
 
         [Test]
         public void TestEveryLanguageTranslatesEveryText()
         {
             var keys = KeyboardStrings.AllKeys.ToList();
-            Assert.That(keys, Has.Count.EqualTo(47));
+            Assert.That(keys, Has.Count.EqualTo(51));
 
             foreach (string language in KeyboardStrings.Languages)
             {

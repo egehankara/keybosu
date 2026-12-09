@@ -51,6 +51,10 @@ namespace osu.Game.Rulesets.Keyboard.Localisation
         public static LocalisableString SaveKeySkin => get(nameof(SaveKeySkin));
         public static LocalisableString DeleteKeySkin => get(nameof(DeleteKeySkin));
         public static LocalisableString DefaultKeySkin => get(nameof(DefaultKeySkin));
+        public static LocalisableString SectionKeyboard => get(nameof(SectionKeyboard));
+        public static LocalisableString SectionKeyLook => get(nameof(SectionKeyLook));
+        public static LocalisableString SectionGameplay => get(nameof(SectionGameplay));
+        public static LocalisableString SectionSupport => get(nameof(SectionSupport));
         public static LocalisableString KeySkinTooltip => tooltip(nameof(KeySkinTooltip));
 
         /// <summary>Appended to every setting's tooltip.</summary>

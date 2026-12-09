@@ -4,9 +4,13 @@
 using osu.Framework.Allocation;
 using System.Linq;
 using osu.Framework.Graphics;
+using osu.Framework.Graphics.Containers;
+using osu.Game.Graphics;
+using osu.Game.Graphics.Sprites;
 using osu.Framework.Localisation;
 using osu.Framework.Platform;
 using osu.Game.Graphics.UserInterfaceV2;
+using osu.Game.Overlays;
 using osu.Game.Overlays.Settings;
 using osu.Game.Rulesets.Keyboard.Localisation;
 
@@ -31,6 +35,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
 
             Children = new Drawable[]
             {
+                header(KeyboardStrings.SectionKeyboard),
                 new SettingsItemV2(new FormEnumDropdown<KeyboardLayoutType>
                 {
                     Items = KeyboardLayout.BY_POPULARITY,
@@ -56,6 +61,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                     HintText = KeyboardStrings.HighlightHomeRowTooltip,
                     Current = config.GetBindable<bool>(KeyboardRulesetSetting.HighlightHomeRow),
                 }),
+                header(KeyboardStrings.SectionKeyLook),
                 new KeyboardPreview(config),
                 new SettingsItemV2(new FormSliderBar<float>
                 {
@@ -80,6 +86,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                 colour(config, KeyboardRulesetSetting.HomeRowFillColour, KeyboardStrings.HomeRowFillColour, KeyboardStrings.HomeRowColourTooltip),
                 colour(config, KeyboardRulesetSetting.HomeRowBorderColour, KeyboardStrings.HomeRowBorderColour, KeyboardStrings.HomeRowColourTooltip),
                 new KeySkinSettings(config),
+                header(KeyboardStrings.SectionGameplay),
                 new SettingsItemV2(new FormCheckBox
                 {
                     Caption = KeyboardStrings.ShowJudgements,
@@ -92,6 +99,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                     HintText = KeyboardStrings.ShowFollowPointsTooltip,
                     Current = config.GetBindable<bool>(KeyboardRulesetSetting.ShowFollowPoints),
                 }),
+                header(KeyboardStrings.SectionSupport),
                 new SettingsButtonV2
                 {
                     Text = KeyboardStrings.Feedback,
@@ -99,6 +107,20 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                 },
             };
         }
+
+        /// <summary>A category title between groups of settings.</summary>
+        private static Drawable header(LocalisableString text) => new Container
+        {
+            RelativeSizeAxes = Axes.X,
+            AutoSizeAxes = Axes.Y,
+            Padding = SettingsPanel.CONTENT_PADDING,
+            Child = new OsuSpriteText
+            {
+                Text = text,
+                Font = OsuFont.Torus.With(size: 18, weight: FontWeight.Bold),
+                Margin = new MarginPadding { Left = 2, Top = 12, Bottom = 2 },
+            },
+        };
 
         /// <summary>The key colours, offered in every colour picker's palette so matching colours are one click away.</summary>
         private static readonly KeyboardRulesetSetting[] key_colours =
