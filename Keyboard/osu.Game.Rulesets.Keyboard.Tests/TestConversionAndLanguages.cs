@@ -352,7 +352,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             nameof(KeyboardStrings.HomeRowFillColour), nameof(KeyboardStrings.HomeRowBorderColour),
             nameof(KeyboardStrings.HomeRowColourTooltip),
             nameof(KeyboardStrings.KeySkin), nameof(KeyboardStrings.KeySkinTooltip),
-            nameof(KeyboardStrings.KeySkinName), nameof(KeyboardStrings.KeySkinNamePlaceholder),
+            nameof(KeyboardStrings.NewKeySkin), nameof(KeyboardStrings.KeySkinNamePlaceholder),
             nameof(KeyboardStrings.SaveKeySkin), nameof(KeyboardStrings.DeleteKeySkin),
             nameof(KeyboardStrings.DefaultKeySkin),
             nameof(KeyboardStrings.SectionKeyboard), nameof(KeyboardStrings.SectionKeyLook),
@@ -360,20 +360,16 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             nameof(KeyboardStrings.KeyLookEditor),
             nameof(KeyboardStrings.OpenKeyLookEditor),
             nameof(KeyboardStrings.OpenKeyLookEditorTooltip),
-            nameof(KeyboardStrings.SaveKeyLook),
-            nameof(KeyboardStrings.ResetKeyLook),
             nameof(KeyboardStrings.RenameKeySkin),
             nameof(KeyboardStrings.SectionShape),
             nameof(KeyboardStrings.SectionColours),
-            nameof(KeyboardStrings.SectionSkins),
-            nameof(KeyboardStrings.UnsavedChanges),
         };
 
         [Test]
         public void TestEveryLanguageTranslatesEveryText()
         {
             var keys = KeyboardStrings.AllKeys.ToList();
-            Assert.That(keys, Has.Count.EqualTo(61));
+            Assert.That(keys, Has.Count.EqualTo(57));
 
             foreach (string language in KeyboardStrings.Languages)
             {

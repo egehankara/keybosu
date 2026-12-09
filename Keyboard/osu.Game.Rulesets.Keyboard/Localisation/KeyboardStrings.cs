@@ -46,11 +46,12 @@ namespace osu.Game.Rulesets.Keyboard.Localisation
         public static LocalisableString HomeRowBorderColour => get(nameof(HomeRowBorderColour));
         public static LocalisableString HomeRowColourTooltip => tooltip(nameof(HomeRowColourTooltip));
         public static LocalisableString KeySkin => get(nameof(KeySkin));
-        public static LocalisableString KeySkinName => get(nameof(KeySkinName));
         public static LocalisableString KeySkinNamePlaceholder => get(nameof(KeySkinNamePlaceholder));
         public static LocalisableString SaveKeySkin => get(nameof(SaveKeySkin));
 
         public static LocalisableString RenameKeySkin => get(nameof(RenameKeySkin));
+
+        public static LocalisableString NewKeySkin => get(nameof(NewKeySkin));
         public static LocalisableString DeleteKeySkin => get(nameof(DeleteKeySkin));
         public static LocalisableString DefaultKeySkin => get(nameof(DefaultKeySkin));
         public static LocalisableString SectionKeyboard => get(nameof(SectionKeyboard));
@@ -59,12 +60,8 @@ namespace osu.Game.Rulesets.Keyboard.Localisation
         public static LocalisableString SectionSupport => get(nameof(SectionSupport));
         public static LocalisableString KeyLookEditor => get(nameof(KeyLookEditor));
         public static LocalisableString OpenKeyLookEditor => get(nameof(OpenKeyLookEditor));
-        public static LocalisableString SaveKeyLook => get(nameof(SaveKeyLook));
-        public static LocalisableString ResetKeyLook => get(nameof(ResetKeyLook));
         public static LocalisableString SectionShape => get(nameof(SectionShape));
         public static LocalisableString SectionColours => get(nameof(SectionColours));
-        public static LocalisableString SectionSkins => get(nameof(SectionSkins));
-        public static LocalisableString UnsavedChanges => get(nameof(UnsavedChanges));
         public static LocalisableString OpenKeyLookEditorTooltip => tooltip(nameof(OpenKeyLookEditorTooltip));
         public static LocalisableString KeySkinTooltip => tooltip(nameof(KeySkinTooltip));
 

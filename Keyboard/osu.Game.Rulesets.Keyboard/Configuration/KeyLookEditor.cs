@@ -25,8 +25,8 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
 {
     /// <summary>
     /// A full screen for changing the look of the keys, laid out like osu!'s skin layout editor:
-    /// a bar with the actions on top, the controls on the left and a big live keyboard in the middle.
-    /// Leaving without saving puts back the look (and chosen skin) the player had when they opened it.
+    /// a title bar on top, the controls on the left and a big live keyboard in the middle.
+    /// Every change is kept at once, and leaving saves it into the chosen skin.
     /// </summary>
     public partial class KeyLookEditor : OsuScreen
     {
@@ -40,21 +40,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
 
         public override bool HideOverlaysOnEnter => true;
 
-        public KeySkinSettings SkinSettings { get; private set; } = null!;
-
         public KeyboardPreview Preview { get; private set; } = null!;
-
-        public RoundedButton SaveButton { get; private set; } = null!;
-
-        public RoundedButton ResetButton { get; private set; } = null!;
-
-        /// <summary>Whether the look differs from the one last saved (or the one there was when the editor opened).</summary>
-        public bool HasUnsavedChanges => KeyStyle.FromConfig(config) != savedStyle || selected.Value != savedSkin;
-
-        private KeyStyle savedStyle = KeyStyle.DEFAULT;
-        private string savedSkin = KeySkins.DEFAULT_NAME;
-        private Bindable<string> selected = null!;
-        private OsuSpriteText status = null!;
 
         public KeyLookEditor(KeyboardRulesetConfigManager config)
         {
@@ -64,9 +50,6 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
         [BackgroundDependencyLoader]
         private void load()
         {
-            selected = config.GetBindable<string>(KeyboardRulesetSetting.SelectedKeySkin);
-            remember();
-
             InternalChild = new PopoverContainer
             {
                 RelativeSizeAxes = Axes.Both,
@@ -129,39 +112,9 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                             Text = KeyboardStrings.KeyLookEditor,
                             Font = OsuFont.Torus.With(size: 20, weight: FontWeight.Bold),
                         },
-                        status = new OsuSpriteText
-                        {
-                            Anchor = Anchor.CentreLeft,
-                            Origin = Anchor.CentreLeft,
-                            Font = OsuFont.Torus.With(size: 16),
-                            Colour = colourProvider.Content2,
-                        },
-                    },
-                },
-                new FillFlowContainer
-                {
-                    Anchor = Anchor.CentreRight,
-                    Origin = Anchor.CentreRight,
-                    AutoSizeAxes = Axes.Both,
-                    Direction = FillDirection.Horizontal,
-                    Spacing = new Vector2(10, 0),
-                    Margin = new MarginPadding { Right = 15 },
-                    Children = new Drawable[]
-                    {
-                        ResetButton = button(KeyboardStrings.ResetKeyLook, reset),
-                        SaveButton = button(KeyboardStrings.SaveKeyLook, save),
                     },
                 },
             },
-        };
-
-        private static RoundedButton button(LocalisableString text, System.Action action) => new RoundedButton
-        {
-            Anchor = Anchor.CentreRight,
-            Origin = Anchor.CentreRight,
-            Width = 140,
-            Text = text,
-            Action = action,
         };
 
         private Drawable sidebar() => new Container
@@ -187,8 +140,6 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                         Padding = new MarginPadding { Horizontal = 10, Bottom = 20 },
                         Children = new Drawable[]
                         {
-                            header(KeyboardStrings.SectionSkins),
-                            SkinSettings = new KeySkinSettings(config),
                             header(KeyboardStrings.SectionShape),
                             group(KeyLookControls.Shape(config)),
                             header(KeyboardStrings.SectionColours),
@@ -221,43 +172,13 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             Margin = new MarginPadding { Left = 2, Top = 15, Bottom = 2 },
         };
 
-        protected override void Update()
-        {
-            base.Update();
-            status.Text = HasUnsavedChanges ? KeyboardStrings.UnsavedChanges : default;
-        }
-
-        private void remember()
-        {
-            savedStyle = KeyStyle.FromConfig(config);
-            savedSkin = selected.Value;
-        }
-
-        /// <summary>Keeps the current look. If a saved skin is chosen, the skin is updated too.</summary>
-        private void save()
-        {
-            if (selected.Value != KeySkins.DEFAULT_NAME)
-                SkinSettings.Skins.SaveCurrent(selected.Value);
-
-            remember();
-        }
-
-        private void reset()
-        {
-            if (selected.Value != KeySkins.DEFAULT_NAME)
-                selected.Value = KeySkins.DEFAULT_NAME;
-            else
-                SkinSettings.Skins.Apply(KeyStyle.DEFAULT);
-        }
-
         public override bool OnExiting(ScreenExitEvent e)
         {
-            if (HasUnsavedChanges)
-            {
-                // Choosing the skin first applies its look; the look the player had then goes over it.
-                selected.Value = savedSkin;
-                SkinSettings.Skins.Apply(savedStyle);
-            }
+            // Changes are kept as they are made; leaving also stores them in the chosen skin (Default is never changed).
+            string skin = config.Get<string>(KeyboardRulesetSetting.SelectedKeySkin);
+
+            if (skin != KeySkins.DEFAULT_NAME)
+                new KeySkins(config).SaveCurrent(skin);
 
             return base.OnExiting(e);
         }

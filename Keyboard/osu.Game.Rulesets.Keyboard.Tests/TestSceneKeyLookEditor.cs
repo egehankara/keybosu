@@ -45,11 +45,12 @@ namespace osu.Game.Rulesets.Keyboard.Tests
         [Test]
         public void TestControls()
         {
-            AddAssert("three sliders and four colours", () =>
-                editor.ChildrenOfType<FormSliderBar<float>>().Count() == 3 && editor.ChildrenOfType<FormColour>().Count() == 4);
+            AddAssert("three sliders, four colours, home row toggle, no skin controls", () =>
+                editor.ChildrenOfType<FormSliderBar<float>>().Count() == 3 && editor.ChildrenOfType<FormColour>().Count() == 4
+                && editor.ChildrenOfType<FormCheckBox>().Count() == 1 && !editor.ChildrenOfType<KeySkinSettings>().Any()
+                && !editor.ChildrenOfType<RoundedButton>().Any());
             AddStep("pick a red key colour", () => fill.Current.Value = Colour4.Red);
             AddUntilStep("the preview shows it at once", () => editor.Preview.Style.Fill.ToHex() == "#FF0000");
-            AddAssert("it is marked unsaved", () => editor.HasUnsavedChanges);
             AddStep("open the colour picker", () => fill.TriggerClick());
             AddUntilStep("it opens to the right of the sidebar", () =>
             {
@@ -57,61 +58,34 @@ namespace osu.Game.Rulesets.Keyboard.Tests
                 return picker?.PopoverAnchor.HasFlag(Anchor.x0) == true && fill.Expanded
                        && picker.ChildrenOfType<OsuColourPicker>().Single().ScreenSpaceDrawQuad.TopLeft.X >= fill.ScreenSpaceDrawQuad.TopRight.X;
             });
-            AddStep("reset to default", () => editor.ResetButton.TriggerClick());
-            AddUntilStep("the default look is back", () => editor.Preview.Style == KeyStyle.DEFAULT);
         }
 
         [Test]
-        public void TestLeavingWithoutSavingPutsTheLookBack()
+        public void TestLeavingKeepsTheLook()
         {
             AddStep("pick a red key colour", () => fill.Current.Value = Colour4.Red);
-            AddStep("exit", () => editor.Exit());
-            AddUntilStep("left", () => !editor.IsCurrentScreen());
-            AddAssert("the default look is back", () => KeyStyle.FromConfig(config) == KeyStyle.DEFAULT);
-        }
-
-        [Test]
-        public void TestSavingKeepsTheLook()
-        {
-            AddStep("pick a red key colour", () => fill.Current.Value = Colour4.Red);
-            AddStep("save", () => editor.SaveButton.TriggerClick());
-            AddAssert("nothing unsaved", () => !editor.HasUnsavedChanges);
             AddStep("exit", () => editor.Exit());
             AddUntilStep("left", () => !editor.IsCurrentScreen());
             AddAssert("the red look stays", () => config.GetColour(KeyboardRulesetSetting.KeyFillColour).ToHex() == "#FF0000");
+            AddAssert("Default is not changed", () => new KeySkins(config).Get(KeySkins.DEFAULT_NAME) == KeyStyle.DEFAULT);
         }
 
         [Test]
-        public void TestHomeRowToggleIsInTheEditor()
+        public void TestLeavingSavesTheChosenSkin()
         {
-            AddAssert("there is a home row checkbox", () => editor.ChildrenOfType<FormCheckBox>().Count() == 1);
-        }
-
-        [Test]
-        public void TestSkins()
-        {
-            AddStep("make the keys red", () => fill.Current.Value = Colour4.Red);
-            AddStep("save the look as Red", () =>
+            AddStep("exit", () => editor.Exit());
+            AddUntilStep("left", () => !editor.IsCurrentScreen());
+            AddStep("make a skin called Mine and choose it", () =>
             {
-                editor.SkinSettings.NameBox.Current.Value = "Red";
-                editor.SkinSettings.SaveButton.TriggerClick();
+                new KeySkins(config).SaveCurrent("Mine");
+                config.SetValue(KeyboardRulesetSetting.SelectedKeySkin, "Mine");
             });
-            AddAssert("Red is listed and chosen", () =>
-                editor.SkinSettings.Dropdown.Items.Contains("Red") && editor.SkinSettings.Dropdown.Current.Value == "Red" && editor.SkinSettings.DeleteButton.Enabled.Value);
-            AddStep("choose Default", () => editor.SkinSettings.Dropdown.Current.Value = KeySkins.DEFAULT_NAME);
-            AddUntilStep("the default look is back", () => editor.Preview.Style == KeyStyle.DEFAULT);
-            AddStep("choose Red", () => editor.SkinSettings.Dropdown.Current.Value = "Red");
-            AddUntilStep("the red look is back", () => editor.Preview.Style.Fill.ToHex() == "#FF0000");
-            AddStep("rename Red to Kırmızı", () =>
-            {
-                editor.SkinSettings.NameBox.Current.Value = "Kırmızı";
-                editor.SkinSettings.RenameButton.TriggerClick();
-            });
-            AddAssert("only the new name is listed and chosen", () =>
-                editor.SkinSettings.Dropdown.Items.SequenceEqual(new[] { KeySkins.DEFAULT_NAME, "Kırmızı" }) && editor.SkinSettings.Dropdown.Current.Value == "Kırmızı");
-            AddAssert("the look stays red", () => editor.Preview.Style.Fill.ToHex() == "#FF0000");
-            AddStep("delete Red", () => editor.SkinSettings.DeleteButton.TriggerClick());
-            AddAssert("only Default is left", () => editor.SkinSettings.Dropdown.Items.SequenceEqual(new[] { KeySkins.DEFAULT_NAME }));
+            AddStep("open the editor again", () => LoadScreen(editor = new KeyLookEditor(config)));
+            AddUntilStep("open", () => editor.IsCurrentScreen() && editor.IsLoaded);
+            AddStep("pick a red key colour", () => fill.Current.Value = Colour4.Red);
+            AddStep("exit", () => editor.Exit());
+            AddUntilStep("left", () => !editor.IsCurrentScreen());
+            AddAssert("Mine is red now", () => new KeySkins(config).Get("Mine")!.Fill.ToHex() == "#FF0000");
         }
     }
 }

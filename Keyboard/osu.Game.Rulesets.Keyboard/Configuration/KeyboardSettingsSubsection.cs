@@ -66,7 +66,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                 }),
                 header(KeyboardStrings.SectionKeyLook),
                 new KeyboardPreview(config),
-                new KeySkinSettings(config, editing: false),
+                new KeySkinSettings(config),
                 new SettingsButtonV2
                 {
                     Text = KeyboardStrings.OpenKeyLookEditor,

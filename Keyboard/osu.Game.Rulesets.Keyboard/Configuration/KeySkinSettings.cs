@@ -1,22 +1,31 @@
 // Copyright (c) 2026 Egehan Kara. Licensed under the MIT Licence.
 // See the LICENCE file in the repository root for full licence text.
 
+using System;
 using osu.Framework.Allocation;
 using osu.Framework.Bindables;
+using osu.Framework.Extensions;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
+using osu.Framework.Graphics.Cursor;
+using osu.Framework.Graphics.UserInterface;
 using osu.Framework.Localisation;
+using osu.Game.Graphics;
+using osu.Game.Graphics.UserInterface;
 using osu.Game.Graphics.UserInterfaceV2;
+using osu.Game.Overlays;
+using osu.Game.Overlays.Dialog;
 using osu.Game.Overlays.Settings;
 using osu.Game.Rulesets.Keyboard.Localisation;
+using osu.Game.Rulesets.Keyboard.UI;
 using osuTK;
 
 namespace osu.Game.Rulesets.Keyboard.Configuration
 {
     /// <summary>
-    /// Choosing, saving and deleting key skins (see <see cref="KeySkins"/>).
-    /// Choosing a skin puts its look into the key look settings; saving stores whatever those settings are now.
-    /// The settings panel shows only the list; the key look editor also shows the name box and the save and delete buttons.
+    /// Choosing, naming and deleting key skins (see <see cref="KeySkins"/>), laid out like osu!'s own skin settings:
+    /// the list, then rename / new / delete side by side.
+    /// Choosing a skin puts its look into the key look settings; a new skin stores whatever those settings are now.
     /// </summary>
     public partial class KeySkinSettings : FillFlowContainer
     {
@@ -26,23 +35,20 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
 
         public SkinDropdown Dropdown { get; private set; } = null!;
 
-        public FormTextBox NameBox { get; private set; } = null!;
+        public NameButton RenameButton { get; private set; } = null!;
 
-        public SettingsButtonV2 SaveButton { get; private set; } = null!;
+        public NameButton NewButton { get; private set; } = null!;
 
-        public SettingsButtonV2 RenameButton { get; private set; } = null!;
+        public DangerousSettingsButtonV2 DeleteButton { get; private set; } = null!;
 
-        public SettingsButtonV2 DeleteButton { get; private set; } = null!;
+        [Resolved]
+        private IDialogOverlay? dialogOverlay { get; set; }
 
         private Bindable<string> selected = null!;
-        private readonly Bindable<string> newName = new Bindable<string>(string.Empty);
 
-        private readonly bool editing;
-
-        public KeySkinSettings(KeyboardRulesetConfigManager config, bool editing = true)
+        public KeySkinSettings(KeyboardRulesetConfigManager config)
         {
             this.config = config;
-            this.editing = editing;
             Skins = new KeySkins(config);
 
             RelativeSizeAxes = Axes.X;
@@ -73,39 +79,31 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                     // "Default" is one of the skins here, not a value to revert to.
                     ShowRevertToDefaultButton = false,
                 },
+                new FillFlowContainer
+                {
+                    RelativeSizeAxes = Axes.X,
+                    AutoSizeAxes = Axes.Y,
+                    Direction = FillDirection.Horizontal,
+                    Padding = SettingsPanel.CONTENT_PADDING,
+                    Children = new Drawable[]
+                    {
+                        RenameButton = new NameButton(KeyboardStrings.RenameKeySkin, () => selected.Value, Rename)
+                        {
+                            Padding = new MarginPadding { Right = 2.5f }, RelativeSizeAxes = Axes.X, Width = 1 / 3f,
+                        },
+                        NewButton = new NameButton(KeyboardStrings.NewKeySkin, () => string.Empty, Create)
+                        {
+                            Padding = new MarginPadding { Horizontal = 2.5f }, RelativeSizeAxes = Axes.X, Width = 1 / 3f,
+                        },
+                        DeleteButton = new DangerousSettingsButtonV2
+                        {
+                            Padding = new MarginPadding { Left = 2.5f }, RelativeSizeAxes = Axes.X, Width = 1 / 3f,
+                            Text = KeyboardStrings.DeleteKeySkin,
+                            Action = askToDelete,
+                        },
+                    },
+                },
             };
-
-            if (!editing)
-                return;
-
-            AddRange(new Drawable[]
-            {
-                new SettingsItemV2(NameBox = new FormTextBox
-                {
-                    Caption = KeyboardStrings.KeySkinName,
-                    PlaceholderText = KeyboardStrings.KeySkinNamePlaceholder,
-                    LengthLimit = 32,
-                    Current = newName,
-                })
-                {
-                    ShowRevertToDefaultButton = false,
-                },
-                SaveButton = new SettingsButtonV2
-                {
-                    Text = KeyboardStrings.SaveKeySkin,
-                    Action = save,
-                },
-                RenameButton = new SettingsButtonV2
-                {
-                    Text = KeyboardStrings.RenameKeySkin,
-                    Action = rename,
-                },
-                DeleteButton = new SettingsButtonV2
-                {
-                    Text = KeyboardStrings.DeleteKeySkin,
-                    Action = delete,
-                },
-            });
         }
 
         protected override void LoadComplete()
@@ -116,56 +114,68 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             selected.BindValueChanged(e =>
             {
                 Skins.Apply(e.NewValue);
-
-                if (editing)
-                    updateButtons();
+                updateButtons();
             });
 
-            if (editing)
-                newName.BindValueChanged(_ => updateButtons(), true);
+            updateButtons();
         }
 
-        private void save()
+        /// <summary>Saves the current look as a new skin and chooses it.</summary>
+        public void Create(string name)
         {
-            string? name = Skins.SaveCurrent(newName.Value);
+            if (Skins.Get(name.Trim()) != null)
+                return;
 
-            if (name == null)
+            string? saved = Skins.SaveCurrent(name);
+
+            if (saved == null)
                 return;
 
             Dropdown.Items = Skins.Names;
-            // Selecting the skin just saved re-applies the same look, so nothing visibly changes.
-            selected.Value = name;
-            newName.Value = string.Empty;
+            // Choosing the skin just saved re-applies the same look, so nothing visibly changes.
+            selected.Value = saved;
         }
 
-        private void rename()
+        /// <summary>Gives the chosen skin a new name; the look does not change.</summary>
+        public void Rename(string name)
         {
-            string? name = Skins.Rename(selected.Value, newName.Value);
+            string? renamed = Skins.Rename(selected.Value, name);
 
-            if (name == null)
+            if (renamed == null)
                 return;
 
             Dropdown.Items = Skins.Names;
-            selected.Value = name;
-            newName.Value = string.Empty;
+            selected.Value = renamed;
         }
 
-        private void delete()
+        /// <summary>Deletes the chosen skin; the look stays as it is.</summary>
+        public void Delete()
         {
-            if (!Skins.Delete(selected.Value))
+            string name = selected.Value;
+
+            if (name == KeySkins.DEFAULT_NAME)
                 return;
 
-            // The look stays as it is; only the saved skin goes away.
+            // Keep the look: going back to Default would otherwise apply the default look.
+            var look = KeyStyle.FromConfig(config);
             selected.Value = KeySkins.DEFAULT_NAME;
+            Skins.Apply(look);
+            Skins.Delete(name);
             Dropdown.Items = Skins.Names;
+        }
+
+        private void askToDelete()
+        {
+            if (dialogOverlay == null)
+                Delete();
+            else
+                dialogOverlay.Push(new DeleteDialog(selected.Value, Delete));
         }
 
         private void updateButtons()
         {
-            string name = newName.Value.Trim();
-            SaveButton.Enabled.Value = name.Length > 0 && !string.Equals(name, KeySkins.DEFAULT_NAME, System.StringComparison.OrdinalIgnoreCase);
             bool named = selected.Value != KeySkins.DEFAULT_NAME;
-            RenameButton.Enabled.Value = named && SaveButton.Enabled.Value;
+            RenameButton.Enabled.Value = named;
             DeleteButton.Enabled.Value = named;
         }
 
@@ -174,6 +184,88 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             // The built-in skin is shown in the game's language; saved skins keep the name the player gave them.
             protected override LocalisableString GenerateItemText(string item)
                 => item == KeySkins.DEFAULT_NAME ? KeyboardStrings.DefaultKeySkin : item;
+        }
+
+        /// <summary>A button that asks for a name in a small popover, like osu!'s rename skin button.</summary>
+        public partial class NameButton : SettingsButtonV2, IHasPopover
+        {
+            private readonly Func<string> startText;
+            private readonly Action<string> done;
+
+            public NameButton(LocalisableString text, Func<string> startText, Action<string> done)
+            {
+                this.startText = startText;
+                this.done = done;
+                Text = text;
+                Action = this.ShowPopover;
+            }
+
+            public Popover GetPopover() => new NamePopover(startText(), done);
+        }
+
+        private partial class NamePopover : OsuPopover
+        {
+            private readonly FocusedTextBox textBox;
+            private readonly Action<string> done;
+
+            public NamePopover(string text, Action<string> done)
+            {
+                this.done = done;
+                AutoSizeAxes = Axes.Both;
+                Origin = Anchor.TopCentre;
+
+                RoundedButton saveButton;
+
+                Child = new FillFlowContainer
+                {
+                    Direction = FillDirection.Vertical,
+                    AutoSizeAxes = Axes.Y,
+                    Width = 250,
+                    Spacing = new Vector2(10f),
+                    Children = new Drawable[]
+                    {
+                        textBox = new FocusedTextBox
+                        {
+                            PlaceholderText = KeyboardStrings.KeySkinNamePlaceholder,
+                            FontSize = OsuFont.DEFAULT_FONT_SIZE,
+                            RelativeSizeAxes = Axes.X,
+                            SelectAllOnFocus = true,
+                            LengthLimit = 32,
+                            Text = text,
+                        },
+                        saveButton = new RoundedButton
+                        {
+                            Height = 40,
+                            RelativeSizeAxes = Axes.X,
+                            Text = KeyboardStrings.SaveKeySkin,
+                        },
+                    },
+                };
+
+                saveButton.Action += save;
+                textBox.OnCommit += (_, _) => save();
+            }
+
+            protected override void PopIn()
+            {
+                textBox.TakeFocus();
+                base.PopIn();
+            }
+
+            private void save()
+            {
+                done(textBox.Text);
+                this.HidePopover();
+            }
+        }
+
+        private partial class DeleteDialog : DeletionDialog
+        {
+            public DeleteDialog(string name, Action delete)
+            {
+                BodyText = name;
+                DangerousAction = delete;
+            }
         }
     }
 }
