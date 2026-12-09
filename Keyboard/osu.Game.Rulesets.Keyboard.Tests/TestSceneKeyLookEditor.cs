@@ -61,6 +61,22 @@ namespace osu.Game.Rulesets.Keyboard.Tests
         }
 
         [Test]
+        public void TestBigGapAndCornersKeepTheKeysRound()
+        {
+            AddStep("biggest gap and corners", () =>
+            {
+                config.SetValue(KeyboardRulesetSetting.KeyGap, 15f);
+                config.SetValue(KeyboardRulesetSetting.KeyCornerRadius, 50f);
+            });
+            AddUntilStep("no corner is more than half a key side", () =>
+            {
+                var faces = editor.Preview.ChildrenOfType<KeyFace>().ToList();
+                return faces.Count > 0 && faces.All(f => f.WantedCornerRadius == 50 && f.DrawWidth > 0
+                                                         && f.CornerRadius <= System.Math.Min(f.DrawWidth, f.DrawHeight) / 2 + 0.01f);
+            });
+        }
+
+        [Test]
         public void TestLeavingKeepsTheLook()
         {
             AddStep("pick a red key colour", () => fill.Current.Value = Colour4.Red);

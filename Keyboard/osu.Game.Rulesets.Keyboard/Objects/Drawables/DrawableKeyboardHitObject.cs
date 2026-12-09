@@ -68,13 +68,12 @@ namespace osu.Game.Rulesets.Keyboard.Objects.Drawables
             {
                 RelativeSizeAxes = Axes.Both,
                 Padding = new MarginPadding(playfield.Style.CellPadding),
-                Child = fill = new Container
+                Child = fill = new KeyFace
                 {
                     RelativeSizeAxes = Axes.Both,
                     Anchor = Anchor.Centre,
                     Origin = Anchor.Centre,
-                    Masking = true,
-                    CornerRadius = playfield.Style.CornerRadius,
+                    WantedCornerRadius = playfield.Style.CornerRadius,
                     Alpha = FILL_ALPHA,
                     Children = new Drawable[]
                     {

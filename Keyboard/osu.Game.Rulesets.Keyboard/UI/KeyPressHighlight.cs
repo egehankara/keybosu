@@ -29,11 +29,10 @@ namespace osu.Game.Rulesets.Keyboard.UI
             Position = new Vector2(key.X / layout.Width, key.Y / layout.Height);
             Padding = new MarginPadding(style.CellPadding);
 
-            InternalChild = highlight = new Container
+            InternalChild = highlight = new KeyFace
             {
                 RelativeSizeAxes = Axes.Both,
-                Masking = true,
-                CornerRadius = style.CornerRadius,
+                WantedCornerRadius = style.CornerRadius,
                 BorderThickness = 3,
                 BorderColour = Colour4.White,
                 Alpha = 0,

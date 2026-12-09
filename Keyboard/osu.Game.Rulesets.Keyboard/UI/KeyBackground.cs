@@ -68,11 +68,10 @@ namespace osu.Game.Rulesets.Keyboard.UI
 
             var edge = homeRow ? style.HomeRowBorder : style.Border;
 
-            var face = new Container
+            var face = new KeyFace
             {
                 RelativeSizeAxes = Axes.Both,
-                Masking = true,
-                CornerRadius = style.CornerRadius,
+                WantedCornerRadius = style.CornerRadius,
                 // Home row keys get a lighter, neutral grey face by default, like the contrasting keycaps on real keyboards.
                 // The edge fades towards the bottom, a little like light falling on a keycap.
                 BorderThickness = style.BorderThickness,

@@ -78,11 +78,10 @@ namespace osu.Game.Rulesets.Keyboard.Objects.Drawables
             {
                 RelativeSizeAxes = Axes.Both,
                 Padding = new MarginPadding(playfield.Style.CellPadding),
-                Child = new Container
+                Child = new KeyFace
                 {
                     RelativeSizeAxes = Axes.Both,
-                    Masking = true,
-                    CornerRadius = playfield.Style.CornerRadius,
+                    WantedCornerRadius = playfield.Style.CornerRadius,
                     Children = new Drawable[]
                     {
                         // Before the spinner: a soft circle grows out from the middle until it fills the bar.
