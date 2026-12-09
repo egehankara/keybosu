@@ -351,13 +351,17 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             nameof(KeyboardStrings.KeyFillColour), nameof(KeyboardStrings.KeyBorderColour),
             nameof(KeyboardStrings.HomeRowFillColour), nameof(KeyboardStrings.HomeRowBorderColour),
             nameof(KeyboardStrings.HomeRowColourTooltip),
+            nameof(KeyboardStrings.KeySkin), nameof(KeyboardStrings.KeySkinTooltip),
+            nameof(KeyboardStrings.KeySkinName), nameof(KeyboardStrings.KeySkinNamePlaceholder),
+            nameof(KeyboardStrings.SaveKeySkin), nameof(KeyboardStrings.DeleteKeySkin),
+            nameof(KeyboardStrings.DefaultKeySkin),
         };
 
         [Test]
         public void TestEveryLanguageTranslatesEveryText()
         {
             var keys = KeyboardStrings.AllKeys.ToList();
-            Assert.That(keys, Has.Count.EqualTo(40));
+            Assert.That(keys, Has.Count.EqualTo(47));
 
             foreach (string language in KeyboardStrings.Languages)
             {

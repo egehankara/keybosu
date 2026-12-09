@@ -45,6 +45,13 @@ namespace osu.Game.Rulesets.Keyboard.Localisation
         public static LocalisableString HomeRowFillColour => get(nameof(HomeRowFillColour));
         public static LocalisableString HomeRowBorderColour => get(nameof(HomeRowBorderColour));
         public static LocalisableString HomeRowColourTooltip => tooltip(nameof(HomeRowColourTooltip));
+        public static LocalisableString KeySkin => get(nameof(KeySkin));
+        public static LocalisableString KeySkinName => get(nameof(KeySkinName));
+        public static LocalisableString KeySkinNamePlaceholder => get(nameof(KeySkinNamePlaceholder));
+        public static LocalisableString SaveKeySkin => get(nameof(SaveKeySkin));
+        public static LocalisableString DeleteKeySkin => get(nameof(DeleteKeySkin));
+        public static LocalisableString DefaultKeySkin => get(nameof(DefaultKeySkin));
+        public static LocalisableString KeySkinTooltip => tooltip(nameof(KeySkinTooltip));
 
         /// <summary>Appended to every setting's tooltip.</summary>
         public static LocalisableString AppliesNextMap => get(nameof(AppliesNextMap));

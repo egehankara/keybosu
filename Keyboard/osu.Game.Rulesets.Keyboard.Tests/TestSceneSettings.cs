@@ -28,19 +28,38 @@ namespace osu.Game.Rulesets.Keyboard.Tests
         {
             AddStep("show settings", () => Child = section = new KeyboardSettingsSubsection(new KeyboardRuleset()));
             AddUntilStep("loaded", () => section.IsLoaded);
-            AddAssert("thirteen settings in osu!'s current settings style", () => section.ChildrenOfType<SettingsItemV2>().Count() == 13);
+            AddAssert("fifteen settings in osu!'s current settings style", () => section.ChildrenOfType<SettingsItemV2>().Count() == 15);
             AddAssert("four colour settings", () => section.ChildrenOfType<FormColour>().Count() == 4);
             AddAssert("a preview of the keyboard", () => section.ChildrenOfType<KeyboardPreview>().Count() == 1);
             AddAssert("feedback button is there and leads to the project", () =>
-                section.ChildrenOfType<SettingsButtonV2>().Single().Enabled.Value && KeyboardRuleset.PROJECT_URL == "https://github.com/egehankara/keybosu");
+                section.ChildrenOfType<SettingsButtonV2>().Last().Enabled.Value && KeyboardRuleset.PROJECT_URL == "https://github.com/egehankara/keybosu");
             AddAssert("layouts are listed most used first", () =>
                 section.ChildrenOfType<osu.Game.Graphics.UserInterfaceV2.FormEnumDropdown<KeyboardLayoutType>>().Single().Items.SequenceEqual(KeyboardLayout.BY_POPULARITY));
             AddStep("pick a red key colour", () => section.ChildrenOfType<FormColour>().First().Current.Value = Colour4.Red);
             AddUntilStep("the preview shows it at once", () => section.ChildrenOfType<KeyboardPreview>().Single().Style.Fill.ToHex() == "#FF0000");
-                        AddStep("open the colour picker", () => section.ChildrenOfType<FormColour>().First().TriggerClick());
+            AddStep("open the colour picker", () => section.ChildrenOfType<FormColour>().First().TriggerClick());
             AddAssert("the picker is open", () => section.ChildrenOfType<FormColour>().First().Expanded);
             AddStep("reset the key colour", () => section.ChildrenOfType<FormColour>().First().SetDefault());
             AddUntilStep("the preview is back to the default look", () => section.ChildrenOfType<KeyboardPreview>().Single().Style == KeyStyle.DEFAULT);
+            AddStep("make the keys red again", () => section.ChildrenOfType<FormColour>().First().Current.Value = Colour4.Red);
+            AddStep("save the look as Red", () =>
+            {
+                var skins = section.ChildrenOfType<KeySkinSettings>().Single();
+                skins.NameBox.Current.Value = "Red";
+                skins.SaveButton.TriggerClick();
+            });
+            AddAssert("Red is listed and chosen", () =>
+            {
+                var skins = section.ChildrenOfType<KeySkinSettings>().Single();
+                return skins.Dropdown.Items.Contains("Red") && skins.Dropdown.Current.Value == "Red" && skins.DeleteButton.Enabled.Value;
+            });
+            AddStep("choose Default", () => section.ChildrenOfType<KeySkinSettings>().Single().Dropdown.Current.Value = KeySkins.DEFAULT_NAME);
+            AddUntilStep("the default look is back", () => section.ChildrenOfType<KeyboardPreview>().Single().Style == KeyStyle.DEFAULT);
+            AddStep("choose Red", () => section.ChildrenOfType<KeySkinSettings>().Single().Dropdown.Current.Value = "Red");
+            AddUntilStep("the red look is back", () => section.ChildrenOfType<KeyboardPreview>().Single().Style.Fill.ToHex() == "#FF0000");
+            AddStep("delete Red", () => section.ChildrenOfType<KeySkinSettings>().Single().DeleteButton.TriggerClick());
+            AddAssert("only Default is left", () => section.ChildrenOfType<KeySkinSettings>().Single().Dropdown.Items.SequenceEqual(new[] { KeySkins.DEFAULT_NAME }));
+            AddStep("reset the key colour", () => section.ChildrenOfType<FormColour>().First().SetDefault());
             AddAssert("no old-style settings left", () => !section.ChildrenOfType<SettingsCheckbox>().Any() && !section.ChildrenOfType<SettingsDropdown<KeyboardLayoutType>>().Any());
         }
     }

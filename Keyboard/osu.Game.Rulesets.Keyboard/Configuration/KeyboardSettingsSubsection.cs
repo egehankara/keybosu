@@ -79,6 +79,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                 colour(config, KeyboardRulesetSetting.KeyBorderColour, KeyboardStrings.KeyBorderColour),
                 colour(config, KeyboardRulesetSetting.HomeRowFillColour, KeyboardStrings.HomeRowFillColour, KeyboardStrings.HomeRowColourTooltip),
                 colour(config, KeyboardRulesetSetting.HomeRowBorderColour, KeyboardStrings.HomeRowBorderColour, KeyboardStrings.HomeRowColourTooltip),
+                new KeySkinSettings(config),
                 new SettingsItemV2(new FormCheckBox
                 {
                     Caption = KeyboardStrings.ShowJudgements,

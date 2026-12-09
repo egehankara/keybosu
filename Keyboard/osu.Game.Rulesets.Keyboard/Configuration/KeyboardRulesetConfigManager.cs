@@ -26,6 +26,8 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
         KeyBorderColour,
         HomeRowFillColour,
         HomeRowBorderColour,
+        KeySkins,
+        SelectedKeySkin,
     }
 
     /// <summary>Which point of the keyboard sits exactly in the middle of the screen.</summary>
@@ -71,6 +73,8 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             SetDefault(KeyboardRulesetSetting.KeyBorderColour, style.Border.ToHex());
             SetDefault(KeyboardRulesetSetting.HomeRowFillColour, style.HomeRowFill.ToHex());
             SetDefault(KeyboardRulesetSetting.HomeRowBorderColour, style.HomeRowBorder.ToHex());
+            SetDefault(KeyboardRulesetSetting.KeySkins, string.Empty);
+            SetDefault(KeyboardRulesetSetting.SelectedKeySkin, "Default");
         }
 
         /// <summary>
