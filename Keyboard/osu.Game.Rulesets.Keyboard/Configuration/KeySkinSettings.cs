@@ -74,11 +74,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                     HintText = KeyboardStrings.KeySkinTooltip,
                     Items = Skins.Names,
                     Current = selected,
-                })
-                {
-                    // "Default" is one of the skins here, not a value to revert to.
-                    ShowRevertToDefaultButton = false,
-                },
+                }),
                 new FillFlowContainer
                 {
                     RelativeSizeAxes = Axes.X,

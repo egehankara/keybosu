@@ -54,6 +54,10 @@ namespace osu.Game.Rulesets.Keyboard.Tests
                 skins.Dropdown.Current.Value == "Red" && skins.RenameButton.Enabled.Value && skins.DeleteButton.Enabled.Value);
             AddStep("rename it to Kırmızı", () => skins.Rename("Kırmızı"));
             AddAssert("only the new name is listed", () => skins.Dropdown.Items.SequenceEqual(new[] { KeySkins.DEFAULT_NAME, "Kırmızı" }) && skins.Dropdown.Current.Value == "Kırmızı");
+            AddStep("go back to default like in osu!", () => skins.Dropdown.Current.SetDefault());
+            AddUntilStep("Default is chosen again", () =>
+                skins.Dropdown.Current.Value == KeySkins.DEFAULT_NAME);
+            AddStep("choose Kırmızı again", () => skins.Dropdown.Current.Value = "Kırmızı");
             AddStep("delete it", () => skins.Delete());
             AddAssert("only Default is left", () => skins.Dropdown.Items.SequenceEqual(new[] { KeySkins.DEFAULT_NAME }) && !skins.DeleteButton.Enabled.Value);
             AddAssert("layouts are listed most used first", () =>
