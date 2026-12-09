@@ -18,21 +18,22 @@ namespace osu.Game.Rulesets.Keyboard.UI
         private readonly KeyboardAction action;
         private readonly Container highlight;
 
-        public KeyPressHighlight(KeyDefinition key, KeyboardLayout layout)
+        public KeyPressHighlight(KeyDefinition key, KeyboardLayout layout, KeyStyle? style = null)
         {
             action = key.Action;
+            style ??= KeyStyle.DEFAULT;
 
             RelativePositionAxes = Axes.Both;
             RelativeSizeAxes = Axes.Both;
             Size = new Vector2(key.Width / layout.Width, 1f / layout.Height);
             Position = new Vector2(key.X / layout.Width, key.Y / layout.Height);
-            Padding = new MarginPadding(KeyBackground.CELL_PADDING);
+            Padding = new MarginPadding(style.CellPadding);
 
             InternalChild = highlight = new Container
             {
                 RelativeSizeAxes = Axes.Both,
                 Masking = true,
-                CornerRadius = 8,
+                CornerRadius = style.CornerRadius,
                 BorderThickness = 3,
                 BorderColour = Colour4.White,
                 Alpha = 0,

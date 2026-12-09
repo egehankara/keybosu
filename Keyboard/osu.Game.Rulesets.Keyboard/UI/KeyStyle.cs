@@ -1,0 +1,47 @@
+// Copyright (c) 2026 Egehan Kara. Licensed under the MIT Licence.
+// See the LICENCE file in the repository root for full licence text.
+
+using osu.Framework.Graphics;
+using osu.Game.Rulesets.Keyboard.Configuration;
+
+namespace osu.Game.Rulesets.Keyboard.UI
+{
+    /// <summary>
+    /// How the keys look: the gap between them, their shape and their colours. Read from settings when a map starts.
+    /// Sizes are in the keyboard's own space, where one key is <see cref="KeyboardPlayfield.KEY_SIZE"/> wide.
+    /// </summary>
+    public record KeyStyle(
+        float Gap,
+        float CornerRadius,
+        float BorderThickness,
+        Colour4 Fill,
+        Colour4 Border,
+        Colour4 HomeRowFill,
+        Colour4 HomeRowBorder)
+    {
+        /// <summary>The look keybosu! has always had.</summary>
+        public static readonly KeyStyle DEFAULT = new KeyStyle(
+            Gap: 3,
+            CornerRadius: 8,
+            BorderThickness: 2,
+            Fill: Colour4.Black.Opacity(0.55f),
+            Border: Colour4.White.Opacity(0.25f),
+            HomeRowFill: Colour4.FromHex("5a5650").Opacity(0.9f),
+            HomeRowBorder: Colour4.White.Opacity(0.25f));
+
+        /// <summary>
+        /// Empty space on each side of a key, so the gap between two keys is twice this.
+        /// Notes, letters and the press highlight use it too, so they always sit exactly on the key.
+        /// </summary>
+        public float CellPadding => Gap;
+
+        public static KeyStyle FromConfig(KeyboardRulesetConfigManager config) => new KeyStyle(
+            config.Get<float>(KeyboardRulesetSetting.KeyGap),
+            config.Get<float>(KeyboardRulesetSetting.KeyCornerRadius),
+            config.Get<float>(KeyboardRulesetSetting.KeyBorderThickness),
+            config.GetColour(KeyboardRulesetSetting.KeyFillColour),
+            config.GetColour(KeyboardRulesetSetting.KeyBorderColour),
+            config.GetColour(KeyboardRulesetSetting.HomeRowFillColour),
+            config.GetColour(KeyboardRulesetSetting.HomeRowBorderColour));
+    }
+}

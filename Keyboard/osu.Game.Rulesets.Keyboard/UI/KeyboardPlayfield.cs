@@ -40,6 +40,9 @@ namespace osu.Game.Rulesets.Keyboard.UI
         /// </summary>
         public KeyboardLayout Layout { get; private set; } = KeyboardLayout.Default;
 
+        /// <summary>How the keys look, from settings. Fixed for the whole play like the layout; notes read it to match their key.</summary>
+        public KeyStyle Style { get; private set; } = KeyStyle.DEFAULT;
+
         private readonly Container judgementLayer = new Container { RelativeSizeAxes = Axes.Both };
 
         /// <summary>The hand the map is limited to by Left Hand / Right Hand, or null.</summary>
@@ -82,6 +85,8 @@ namespace osu.Game.Rulesets.Keyboard.UI
                 config.Get<KeyboardLayoutType>(KeyboardRulesetSetting.Layout),
                 config.Get<KeyboardType>(KeyboardRulesetSetting.KeyboardType));
 
+            Style = KeyStyle.FromConfig(config);
+
             bool highlightHomeRow = config.Get<bool>(KeyboardRulesetSetting.HighlightHomeRow);
 
             ShowFollowPoints = config.Get<bool>(KeyboardRulesetSetting.ShowFollowPoints);
@@ -122,12 +127,12 @@ namespace osu.Game.Rulesets.Keyboard.UI
                                 new Container
                                 {
                                     RelativeSizeAxes = Axes.Both,
-                                    ChildrenEnumerable = Layout.Decorations.Select(d => new KeyBackground(d, Layout)),
+                                    ChildrenEnumerable = Layout.Decorations.Select(d => new KeyBackground(d, Layout, Style)),
                                 },
                                 new Container
                                 {
                                     RelativeSizeAxes = Axes.Both,
-                                    ChildrenEnumerable = Layout.Keys.Select(k => new KeyBackground(k, Layout, highlightHomeRow, IsInUse(k))),
+                                    ChildrenEnumerable = Layout.Keys.Select(k => new KeyBackground(k, Layout, highlightHomeRow, IsInUse(k), Style)),
                                 },
                                 // Under the notes, like osu!standard's.
                                 FollowPoints,
@@ -146,7 +151,7 @@ namespace osu.Game.Rulesets.Keyboard.UI
                                 {
                                     RelativeSizeAxes = Axes.Both,
                                     // The dimmed keys never get notes, so pressing them shows nothing either.
-                                    ChildrenEnumerable = Layout.Keys.Where(IsInUse).Select(k => new KeyPressHighlight(k, Layout)),
+                                    ChildrenEnumerable = Layout.Keys.Where(IsInUse).Select(k => new KeyPressHighlight(k, Layout, Style)),
                                 },
                             }
                         }

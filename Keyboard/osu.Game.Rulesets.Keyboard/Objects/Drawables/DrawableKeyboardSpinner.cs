@@ -72,17 +72,17 @@ namespace osu.Game.Rulesets.Keyboard.Objects.Drawables
             // Absolute positions in the playfield's fixed keyboard space (see DrawableKeyboardHitObject).
             Size = new Vector2(key.Width, 1) * KeyboardPlayfield.KEY_SIZE;
             Position = key.Centre * KeyboardPlayfield.KEY_SIZE;
-            fullDiameter = (Size - new Vector2(2 * KeyBackground.CELL_PADDING)).Length;
+            fullDiameter = (Size - new Vector2(2 * playfield.Style.CellPadding)).Length;
 
             AddInternal(new Container
             {
                 RelativeSizeAxes = Axes.Both,
-                Padding = new MarginPadding(KeyBackground.CELL_PADDING),
+                Padding = new MarginPadding(playfield.Style.CellPadding),
                 Child = new Container
                 {
                     RelativeSizeAxes = Axes.Both,
                     Masking = true,
-                    CornerRadius = 8,
+                    CornerRadius = playfield.Style.CornerRadius,
                     Children = new Drawable[]
                     {
                         // Before the spinner: a soft circle grows out from the middle until it fills the bar.

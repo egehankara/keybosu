@@ -1,10 +1,12 @@
 // Copyright (c) 2026 Egehan Kara. Licensed under the MIT Licence.
 // See the LICENCE file in the repository root for full licence text.
 
+using osu.Framework.Graphics;
 using osu.Game.Configuration;
 using osu.Framework.Localisation;
 using osu.Game.Rulesets.Configuration;
 using osu.Game.Rulesets.Keyboard.Localisation;
+using osu.Game.Rulesets.Keyboard.UI;
 
 namespace osu.Game.Rulesets.Keyboard.Configuration
 {
@@ -16,6 +18,13 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
         Centring,
         ShowJudgements,
         ShowFollowPoints,
+        KeyGap,
+        KeyCornerRadius,
+        KeyBorderThickness,
+        KeyFillColour,
+        KeyBorderColour,
+        HomeRowFillColour,
+        HomeRowBorderColour,
     }
 
     /// <summary>Which point of the keyboard sits exactly in the middle of the screen.</summary>
@@ -52,6 +61,23 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             SetDefault(KeyboardRulesetSetting.Centring, KeyboardCentring.WholeKeyboard);
             SetDefault(KeyboardRulesetSetting.ShowJudgements, true);
             SetDefault(KeyboardRulesetSetting.ShowFollowPoints, true);
+
+            var style = KeyStyle.DEFAULT;
+            SetDefault(KeyboardRulesetSetting.KeyGap, style.Gap, 0f, 15f, 0.5f);
+            SetDefault(KeyboardRulesetSetting.KeyCornerRadius, style.CornerRadius, 0f, 50f, 1f);
+            SetDefault(KeyboardRulesetSetting.KeyBorderThickness, style.BorderThickness, 0f, 10f, 0.5f);
+            SetDefault(KeyboardRulesetSetting.KeyFillColour, style.Fill.ToHex());
+            SetDefault(KeyboardRulesetSetting.KeyBorderColour, style.Border.ToHex());
+            SetDefault(KeyboardRulesetSetting.HomeRowFillColour, style.HomeRowFill.ToHex());
+            SetDefault(KeyboardRulesetSetting.HomeRowBorderColour, style.HomeRowBorder.ToHex());
+        }
+
+        /// <summary>A colour setting (stored as #RRGGBBAA text), or its default if the stored text is not a colour.</summary>
+        public Colour4 GetColour(KeyboardRulesetSetting setting)
+        {
+            var bindable = GetBindable<string>(setting);
+
+            return Colour4.TryParseHex(bindable.Value, out var colour) ? colour : Colour4.FromHex(bindable.Default);
         }
     }
 }

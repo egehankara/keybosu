@@ -17,10 +17,11 @@ namespace osu.Game.Rulesets.Keyboard.UI
     /// </summary>
     public partial class KeyBackground : CompositeDrawable
     {
-        public const float CELL_PADDING = 3;
+        /// <summary>Face colour of highlighted home row keys by default: a warm light grey, clearly lighter than the other keys.</summary>
+        public static Colour4 HOME_ROW_FACE => KeyStyle.DEFAULT.HomeRowFill;
 
-        /// <summary>Face colour of highlighted home row keys: a warm light grey, clearly lighter than the other keys.</summary>
-        public static readonly Colour4 HOME_ROW_FACE = Colour4.FromHex("5a5650").Opacity(0.9f);
+        /// <summary>The look this key is drawn with.</summary>
+        public KeyStyle Style { get; }
 
         /// <summary>The key this is drawn for, or null for shapes that are only drawn.</summary>
         public KeyboardAction? Action { get; }
@@ -34,22 +35,23 @@ namespace osu.Game.Rulesets.Keyboard.UI
         /// <summary>Whether this key is drawn dim, because notes never land on it.</summary>
         public bool IsDimmed { get; }
 
-        public KeyBackground(KeyDefinition key, KeyboardLayout layout, bool highlightHomeRow = false, bool inUse = true)
-            : this(key.X, key.Y, key.Width, 1, layout, !key.Playable || !inUse, key.Action,
+        public KeyBackground(KeyDefinition key, KeyboardLayout layout, bool highlightHomeRow = false, bool inUse = true, KeyStyle? style = null)
+            : this(key.X, key.Y, key.Width, 1, layout, style ?? KeyStyle.DEFAULT, !key.Playable || !inUse, key.Action,
                 highlightHomeRow && KeyboardLayout.HOME_ROW.Contains(key.Action),
                 KeyboardLayout.INDEX_FINGER_BUMPS.Contains(key.Action))
         {
         }
 
-        public KeyBackground(DecorativeKey key, KeyboardLayout layout)
-            : this(key.X, key.Y, key.Width, key.Height, layout, true, null, false, false)
+        public KeyBackground(DecorativeKey key, KeyboardLayout layout, KeyStyle? style = null)
+            : this(key.X, key.Y, key.Width, key.Height, layout, style ?? KeyStyle.DEFAULT, true, null, false, false)
         {
         }
 
-        private KeyBackground(float x, float y, float width, float height, KeyboardLayout layout, bool dim,
+        private KeyBackground(float x, float y, float width, float height, KeyboardLayout layout, KeyStyle style, bool dim,
                               KeyboardAction? action, bool homeRow, bool bump)
         {
             Action = action;
+            Style = style;
             IsDimmed = dim;
             IsHomeRowHighlighted = homeRow;
             HasBump = bump;
@@ -62,22 +64,23 @@ namespace osu.Game.Rulesets.Keyboard.UI
             RelativeSizeAxes = Axes.Both;
             Size = new Vector2(width / layout.Width, height / layout.Height);
             Position = new Vector2(x / layout.Width, y / layout.Height);
-            Padding = new MarginPadding(CELL_PADDING);
+            Padding = new MarginPadding(style.CellPadding);
+
+            var edge = homeRow ? style.HomeRowBorder : style.Border;
 
             var face = new Container
             {
                 RelativeSizeAxes = Axes.Both,
                 Masking = true,
-                CornerRadius = 8,
-                // Home row keys get a lighter, neutral grey face, like the contrasting keycaps on real keyboards.
-                // The edge stays the same as every other key: a bright edge looked like a pressed key, and colour is
-                // kept for notes, so the home row never looks like either.
-                BorderThickness = 2,
-                BorderColour = ColourInfo.GradientVertical(Colour4.White.Opacity(0.25f), Colour4.White.Opacity(0.08f)),
+                CornerRadius = style.CornerRadius,
+                // Home row keys get a lighter, neutral grey face by default, like the contrasting keycaps on real keyboards.
+                // The edge fades towards the bottom, a little like light falling on a keycap.
+                BorderThickness = style.BorderThickness,
+                BorderColour = ColourInfo.GradientVertical(edge, edge.MultiplyAlpha(0.32f)),
                 Child = new Box
                 {
                     RelativeSizeAxes = Axes.Both,
-                    Colour = homeRow ? HOME_ROW_FACE : Colour4.Black.Opacity(0.55f),
+                    Colour = homeRow ? style.HomeRowFill : style.Fill,
                 },
             };
 

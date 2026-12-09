@@ -51,7 +51,6 @@ namespace osu.Game.Rulesets.Keyboard.UI
             RelativeSizeAxes = Axes.Both;
             Size = new Vector2(width / layout.Width, height / layout.Height);
             Position = new Vector2(x / layout.Width, y / layout.Height);
-            Padding = new MarginPadding(KeyBackground.CELL_PADDING);
 
             InternalChild = label = new SpriteText
             {
