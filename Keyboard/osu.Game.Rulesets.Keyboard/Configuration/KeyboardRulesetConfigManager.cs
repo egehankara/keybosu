@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Egehan Kara. Licensed under the MIT Licence.
 // See the LICENCE file in the repository root for full licence text.
 
+using osu.Framework.Bindables;
 using osu.Framework.Graphics;
 using osu.Game.Configuration;
 using osu.Framework.Localisation;
@@ -70,6 +71,25 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             SetDefault(KeyboardRulesetSetting.KeyBorderColour, style.Border.ToHex());
             SetDefault(KeyboardRulesetSetting.HomeRowFillColour, style.HomeRowFill.ToHex());
             SetDefault(KeyboardRulesetSetting.HomeRowBorderColour, style.HomeRowBorder.ToHex());
+        }
+
+        /// <summary>
+        /// A colour setting as a colour, for colour controls. Changes go both ways: to the stored text and back.
+        /// </summary>
+        public Bindable<Colour4> GetColourBindable(KeyboardRulesetSetting setting)
+        {
+            var text = GetBindable<string>(setting);
+            var colour = new Bindable<Colour4>(Colour4.FromHex(text.Default)) { Value = GetColour(setting) };
+
+            colour.BindValueChanged(e =>
+            {
+                string hex = e.NewValue.ToHex();
+                if (!string.Equals(text.Value, hex, System.StringComparison.OrdinalIgnoreCase))
+                    text.Value = hex;
+            });
+            text.BindValueChanged(_ => colour.Value = GetColour(setting));
+
+            return colour;
         }
 
         /// <summary>A colour setting (stored as #RRGGBBAA text), or its default if the stored text is not a colour.</summary>

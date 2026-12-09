@@ -2,7 +2,9 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using osu.Framework.Allocation;
+using System.Linq;
 using osu.Framework.Graphics;
+using osu.Framework.Localisation;
 using osu.Framework.Platform;
 using osu.Game.Graphics.UserInterfaceV2;
 using osu.Game.Overlays.Settings;
@@ -54,6 +56,29 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                     HintText = KeyboardStrings.HighlightHomeRowTooltip,
                     Current = config.GetBindable<bool>(KeyboardRulesetSetting.HighlightHomeRow),
                 }),
+                new KeyboardPreview(config),
+                new SettingsItemV2(new FormSliderBar<float>
+                {
+                    Caption = KeyboardStrings.KeyGap,
+                    HintText = KeyboardStrings.KeyGapTooltip,
+                    Current = config.GetBindable<float>(KeyboardRulesetSetting.KeyGap),
+                }),
+                new SettingsItemV2(new FormSliderBar<float>
+                {
+                    Caption = KeyboardStrings.KeyCornerRadius,
+                    HintText = KeyboardStrings.KeyCornerRadiusTooltip,
+                    Current = config.GetBindable<float>(KeyboardRulesetSetting.KeyCornerRadius),
+                }),
+                new SettingsItemV2(new FormSliderBar<float>
+                {
+                    Caption = KeyboardStrings.KeyBorderThickness,
+                    HintText = KeyboardStrings.KeyBorderThicknessTooltip,
+                    Current = config.GetBindable<float>(KeyboardRulesetSetting.KeyBorderThickness),
+                }),
+                colour(config, KeyboardRulesetSetting.KeyFillColour, KeyboardStrings.KeyFillColour),
+                colour(config, KeyboardRulesetSetting.KeyBorderColour, KeyboardStrings.KeyBorderColour),
+                colour(config, KeyboardRulesetSetting.HomeRowFillColour, KeyboardStrings.HomeRowFillColour, KeyboardStrings.HomeRowColourTooltip),
+                colour(config, KeyboardRulesetSetting.HomeRowBorderColour, KeyboardStrings.HomeRowBorderColour, KeyboardStrings.HomeRowColourTooltip),
                 new SettingsItemV2(new FormCheckBox
                 {
                     Caption = KeyboardStrings.ShowJudgements,
@@ -72,6 +97,30 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                     Action = () => host.OpenUrlExternally(KeyboardRuleset.PROJECT_URL),
                 },
             };
+        }
+
+        /// <summary>The key colours, offered in every colour picker's palette so matching colours are one click away.</summary>
+        private static readonly KeyboardRulesetSetting[] key_colours =
+        {
+            KeyboardRulesetSetting.KeyFillColour,
+            KeyboardRulesetSetting.KeyBorderColour,
+            KeyboardRulesetSetting.HomeRowFillColour,
+            KeyboardRulesetSetting.HomeRowBorderColour,
+        };
+
+        private static SettingsItemV2 colour(KeyboardRulesetConfigManager config, KeyboardRulesetSetting setting, LocalisableString caption,
+                                             LocalisableString hint = default)
+        {
+            var control = new FormColour
+            {
+                Caption = caption,
+                HintText = hint,
+                Current = config.GetColourBindable(setting),
+            };
+
+            control.Suggestions.AddRange(key_colours.Select(c => config.GetColour(c).Opacity(1)).Distinct());
+
+            return new SettingsItemV2(control);
         }
     }
 }

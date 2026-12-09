@@ -34,6 +34,17 @@ namespace osu.Game.Rulesets.Keyboard.Localisation
         public static LocalisableString ShowJudgementsTooltip => tooltip(nameof(ShowJudgementsTooltip));
         public static LocalisableString ShowFollowPoints => get(nameof(ShowFollowPoints));
         public static LocalisableString ShowFollowPointsTooltip => tooltip(nameof(ShowFollowPointsTooltip));
+        public static LocalisableString KeyGap => get(nameof(KeyGap));
+        public static LocalisableString KeyGapTooltip => tooltip(nameof(KeyGapTooltip));
+        public static LocalisableString KeyCornerRadius => get(nameof(KeyCornerRadius));
+        public static LocalisableString KeyCornerRadiusTooltip => tooltip(nameof(KeyCornerRadiusTooltip));
+        public static LocalisableString KeyBorderThickness => get(nameof(KeyBorderThickness));
+        public static LocalisableString KeyBorderThicknessTooltip => tooltip(nameof(KeyBorderThicknessTooltip));
+        public static LocalisableString KeyFillColour => get(nameof(KeyFillColour));
+        public static LocalisableString KeyBorderColour => get(nameof(KeyBorderColour));
+        public static LocalisableString HomeRowFillColour => get(nameof(HomeRowFillColour));
+        public static LocalisableString HomeRowBorderColour => get(nameof(HomeRowBorderColour));
+        public static LocalisableString HomeRowColourTooltip => tooltip(nameof(HomeRowColourTooltip));
 
         /// <summary>Appended to every setting's tooltip.</summary>
         public static LocalisableString AppliesNextMap => get(nameof(AppliesNextMap));

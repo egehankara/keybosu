@@ -19,15 +19,18 @@ namespace osu.Game.Rulesets.Keyboard.UI
         Colour4 HomeRowFill,
         Colour4 HomeRowBorder)
     {
-        /// <summary>The look keybosu! has always had.</summary>
+        /// <summary>
+        /// The look keybosu! has always had. Colours are written as the #RRGGBBAA text they are saved as,
+        /// so a saved default reads back as exactly this.
+        /// </summary>
         public static readonly KeyStyle DEFAULT = new KeyStyle(
             Gap: 3,
             CornerRadius: 8,
             BorderThickness: 2,
-            Fill: Colour4.Black.Opacity(0.55f),
-            Border: Colour4.White.Opacity(0.25f),
-            HomeRowFill: Colour4.FromHex("5a5650").Opacity(0.9f),
-            HomeRowBorder: Colour4.White.Opacity(0.25f));
+            Fill: Colour4.FromHex("0000008C"), // black, 55% opaque
+            Border: Colour4.FromHex("FFFFFF40"), // white, 25% opaque
+            HomeRowFill: Colour4.FromHex("5A5650E6"), // warm light grey, 90% opaque
+            HomeRowBorder: Colour4.FromHex("FFFFFF40"));
 
         /// <summary>
         /// Empty space on each side of a key, so the gap between two keys is twice this.
