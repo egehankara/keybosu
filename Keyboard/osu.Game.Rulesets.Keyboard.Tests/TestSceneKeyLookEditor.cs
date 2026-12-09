@@ -65,7 +65,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
         public void TestLeavingWithoutSavingPutsTheLookBack()
         {
             AddStep("pick a red key colour", () => fill.Current.Value = Colour4.Red);
-            AddStep("exit", () => editor.ExitButton.TriggerClick());
+            AddStep("exit", () => editor.Exit());
             AddUntilStep("left", () => !editor.IsCurrentScreen());
             AddAssert("the default look is back", () => KeyStyle.FromConfig(config) == KeyStyle.DEFAULT);
         }
@@ -76,9 +76,15 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             AddStep("pick a red key colour", () => fill.Current.Value = Colour4.Red);
             AddStep("save", () => editor.SaveButton.TriggerClick());
             AddAssert("nothing unsaved", () => !editor.HasUnsavedChanges);
-            AddStep("exit", () => editor.ExitButton.TriggerClick());
+            AddStep("exit", () => editor.Exit());
             AddUntilStep("left", () => !editor.IsCurrentScreen());
             AddAssert("the red look stays", () => config.GetColour(KeyboardRulesetSetting.KeyFillColour).ToHex() == "#FF0000");
+        }
+
+        [Test]
+        public void TestHomeRowToggleIsInTheEditor()
+        {
+            AddAssert("there is a home row checkbox", () => editor.ChildrenOfType<FormCheckBox>().Count() == 1);
         }
 
         [Test]
@@ -96,6 +102,14 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             AddUntilStep("the default look is back", () => editor.Preview.Style == KeyStyle.DEFAULT);
             AddStep("choose Red", () => editor.SkinSettings.Dropdown.Current.Value = "Red");
             AddUntilStep("the red look is back", () => editor.Preview.Style.Fill.ToHex() == "#FF0000");
+            AddStep("rename Red to Kırmızı", () =>
+            {
+                editor.SkinSettings.NameBox.Current.Value = "Kırmızı";
+                editor.SkinSettings.RenameButton.TriggerClick();
+            });
+            AddAssert("only the new name is listed and chosen", () =>
+                editor.SkinSettings.Dropdown.Items.SequenceEqual(new[] { KeySkins.DEFAULT_NAME, "Kırmızı" }) && editor.SkinSettings.Dropdown.Current.Value == "Kırmızı");
+            AddAssert("the look stays red", () => editor.Preview.Style.Fill.ToHex() == "#FF0000");
             AddStep("delete Red", () => editor.SkinSettings.DeleteButton.TriggerClick());
             AddAssert("only Default is left", () => editor.SkinSettings.Dropdown.Items.SequenceEqual(new[] { KeySkins.DEFAULT_NAME }));
         }

@@ -49,6 +49,8 @@ namespace osu.Game.Rulesets.Keyboard.Localisation
         public static LocalisableString KeySkinName => get(nameof(KeySkinName));
         public static LocalisableString KeySkinNamePlaceholder => get(nameof(KeySkinNamePlaceholder));
         public static LocalisableString SaveKeySkin => get(nameof(SaveKeySkin));
+
+        public static LocalisableString RenameKeySkin => get(nameof(RenameKeySkin));
         public static LocalisableString DeleteKeySkin => get(nameof(DeleteKeySkin));
         public static LocalisableString DefaultKeySkin => get(nameof(DefaultKeySkin));
         public static LocalisableString SectionKeyboard => get(nameof(SectionKeyboard));
@@ -59,7 +61,6 @@ namespace osu.Game.Rulesets.Keyboard.Localisation
         public static LocalisableString OpenKeyLookEditor => get(nameof(OpenKeyLookEditor));
         public static LocalisableString SaveKeyLook => get(nameof(SaveKeyLook));
         public static LocalisableString ResetKeyLook => get(nameof(ResetKeyLook));
-        public static LocalisableString ExitKeyLookEditor => get(nameof(ExitKeyLookEditor));
         public static LocalisableString SectionShape => get(nameof(SectionShape));
         public static LocalisableString SectionColours => get(nameof(SectionColours));
         public static LocalisableString SectionSkins => get(nameof(SectionSkins));

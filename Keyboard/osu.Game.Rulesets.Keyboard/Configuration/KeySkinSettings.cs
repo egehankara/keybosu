@@ -30,6 +30,8 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
 
         public SettingsButtonV2 SaveButton { get; private set; } = null!;
 
+        public SettingsButtonV2 RenameButton { get; private set; } = null!;
+
         public SettingsButtonV2 DeleteButton { get; private set; } = null!;
 
         private Bindable<string> selected = null!;
@@ -93,6 +95,11 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                     Text = KeyboardStrings.SaveKeySkin,
                     Action = save,
                 },
+                RenameButton = new SettingsButtonV2
+                {
+                    Text = KeyboardStrings.RenameKeySkin,
+                    Action = rename,
+                },
                 DeleteButton = new SettingsButtonV2
                 {
                     Text = KeyboardStrings.DeleteKeySkin,
@@ -131,6 +138,18 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             newName.Value = string.Empty;
         }
 
+        private void rename()
+        {
+            string? name = Skins.Rename(selected.Value, newName.Value);
+
+            if (name == null)
+                return;
+
+            Dropdown.Items = Skins.Names;
+            selected.Value = name;
+            newName.Value = string.Empty;
+        }
+
         private void delete()
         {
             if (!Skins.Delete(selected.Value))
@@ -145,7 +164,9 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
         {
             string name = newName.Value.Trim();
             SaveButton.Enabled.Value = name.Length > 0 && !string.Equals(name, KeySkins.DEFAULT_NAME, System.StringComparison.OrdinalIgnoreCase);
-            DeleteButton.Enabled.Value = selected.Value != KeySkins.DEFAULT_NAME;
+            bool named = selected.Value != KeySkins.DEFAULT_NAME;
+            RenameButton.Enabled.Value = named && SaveButton.Enabled.Value;
+            DeleteButton.Enabled.Value = named;
         }
 
         public partial class SkinDropdown : FormDropdown<string>

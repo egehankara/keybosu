@@ -15,6 +15,7 @@ using osu.Game.Graphics.Sprites;
 using osu.Game.Graphics.UserInterface;
 using osu.Game.Graphics.UserInterfaceV2;
 using osu.Game.Overlays;
+using osu.Game.Overlays.Settings;
 using osu.Game.Rulesets.Keyboard.Localisation;
 using osu.Game.Rulesets.Keyboard.UI;
 using osu.Game.Screens;
@@ -46,8 +47,6 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
         public RoundedButton SaveButton { get; private set; } = null!;
 
         public RoundedButton ResetButton { get; private set; } = null!;
-
-        public RoundedButton ExitButton { get; private set; } = null!;
 
         /// <summary>Whether the look differs from the one last saved (or the one there was when the editor opened).</summary>
         public bool HasUnsavedChanges => KeyStyle.FromConfig(config) != savedStyle || selected.Value != savedSkin;
@@ -151,7 +150,6 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                     {
                         ResetButton = button(KeyboardStrings.ResetKeyLook, reset),
                         SaveButton = button(KeyboardStrings.SaveKeyLook, save),
-                        ExitButton = button(KeyboardStrings.ExitKeyLookEditor, () => this.Exit()),
                     },
                 },
             },
@@ -189,12 +187,18 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                         Padding = new MarginPadding { Horizontal = 10, Bottom = 20 },
                         Children = new Drawable[]
                         {
+                            header(KeyboardStrings.SectionSkins),
+                            SkinSettings = new KeySkinSettings(config),
                             header(KeyboardStrings.SectionShape),
                             group(KeyLookControls.Shape(config)),
                             header(KeyboardStrings.SectionColours),
+                            new SettingsItemV2(new FormCheckBox
+                            {
+                                Caption = KeyboardStrings.HighlightHomeRow,
+                                HintText = KeyboardStrings.HighlightHomeRowTooltip,
+                                Current = config.GetBindable<bool>(KeyboardRulesetSetting.HighlightHomeRow),
+                            }),
                             group(KeyLookControls.Colours(config)),
-                            header(KeyboardStrings.SectionSkins),
-                            SkinSettings = new KeySkinSettings(config),
                         },
                     },
                 },

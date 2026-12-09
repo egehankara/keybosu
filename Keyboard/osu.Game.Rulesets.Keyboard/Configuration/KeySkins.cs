@@ -58,6 +58,25 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             return name;
         }
 
+        /// <summary>Gives the saved skin <paramref name="name"/> a new name. Returns the new name, or null if it cannot be used.</summary>
+        public string? Rename(string name, string newName)
+        {
+            newName = newName.Trim();
+
+            if (newName.Length == 0 || isDefault(newName) || isDefault(name))
+                return null;
+
+            var skins = load();
+            int index = skins.FindIndex(s => sameName(s.Name, name));
+
+            if (index < 0 || skins.Exists(s => sameName(s.Name, newName) && !sameName(s.Name, name)))
+                return null;
+
+            skins[index] = skins[index] with { Name = newName };
+            store(skins);
+            return newName;
+        }
+
         public bool Delete(string name)
         {
             var skins = load();

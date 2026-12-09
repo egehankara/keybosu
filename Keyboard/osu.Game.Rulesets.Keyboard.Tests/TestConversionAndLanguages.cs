@@ -362,7 +362,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             nameof(KeyboardStrings.OpenKeyLookEditorTooltip),
             nameof(KeyboardStrings.SaveKeyLook),
             nameof(KeyboardStrings.ResetKeyLook),
-            nameof(KeyboardStrings.ExitKeyLookEditor),
+            nameof(KeyboardStrings.RenameKeySkin),
             nameof(KeyboardStrings.SectionShape),
             nameof(KeyboardStrings.SectionColours),
             nameof(KeyboardStrings.SectionSkins),
