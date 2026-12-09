@@ -55,6 +55,16 @@ namespace osu.Game.Rulesets.Keyboard.Localisation
         public static LocalisableString SectionKeyLook => get(nameof(SectionKeyLook));
         public static LocalisableString SectionGameplay => get(nameof(SectionGameplay));
         public static LocalisableString SectionSupport => get(nameof(SectionSupport));
+        public static LocalisableString KeyLookEditor => get(nameof(KeyLookEditor));
+        public static LocalisableString OpenKeyLookEditor => get(nameof(OpenKeyLookEditor));
+        public static LocalisableString SaveKeyLook => get(nameof(SaveKeyLook));
+        public static LocalisableString ResetKeyLook => get(nameof(ResetKeyLook));
+        public static LocalisableString ExitKeyLookEditor => get(nameof(ExitKeyLookEditor));
+        public static LocalisableString SectionShape => get(nameof(SectionShape));
+        public static LocalisableString SectionColours => get(nameof(SectionColours));
+        public static LocalisableString SectionSkins => get(nameof(SectionSkins));
+        public static LocalisableString UnsavedChanges => get(nameof(UnsavedChanges));
+        public static LocalisableString OpenKeyLookEditorTooltip => tooltip(nameof(OpenKeyLookEditorTooltip));
         public static LocalisableString KeySkinTooltip => tooltip(nameof(KeySkinTooltip));
 
         /// <summary>Appended to every setting's tooltip.</summary>

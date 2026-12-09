@@ -2,13 +2,13 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using osu.Framework.Allocation;
-using System.Linq;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
 using osu.Game.Graphics;
 using osu.Game.Graphics.Sprites;
 using osu.Framework.Localisation;
 using osu.Framework.Platform;
+using osu.Framework.Screens;
 using osu.Game.Graphics.UserInterfaceV2;
 using osu.Game.Overlays;
 using osu.Game.Overlays.Settings;
@@ -27,6 +27,9 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             : base(ruleset)
         {
         }
+
+        [Resolved]
+        private OsuGame? game { get; set; }
 
         [BackgroundDependencyLoader]
         private void load(GameHost host)
@@ -63,29 +66,13 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                 }),
                 header(KeyboardStrings.SectionKeyLook),
                 new KeyboardPreview(config),
-                new SettingsItemV2(new FormSliderBar<float>
+                new KeySkinSettings(config, editing: false),
+                new SettingsButtonV2
                 {
-                    Caption = KeyboardStrings.KeyGap,
-                    HintText = KeyboardStrings.KeyGapTooltip,
-                    Current = config.GetBindable<float>(KeyboardRulesetSetting.KeyGap),
-                }),
-                new SettingsItemV2(new FormSliderBar<float>
-                {
-                    Caption = KeyboardStrings.KeyCornerRadius,
-                    HintText = KeyboardStrings.KeyCornerRadiusTooltip,
-                    Current = config.GetBindable<float>(KeyboardRulesetSetting.KeyCornerRadius),
-                }),
-                new SettingsItemV2(new FormSliderBar<float>
-                {
-                    Caption = KeyboardStrings.KeyBorderThickness,
-                    HintText = KeyboardStrings.KeyBorderThicknessTooltip,
-                    Current = config.GetBindable<float>(KeyboardRulesetSetting.KeyBorderThickness),
-                }),
-                colour(config, KeyboardRulesetSetting.KeyFillColour, KeyboardStrings.KeyFillColour),
-                colour(config, KeyboardRulesetSetting.KeyBorderColour, KeyboardStrings.KeyBorderColour),
-                colour(config, KeyboardRulesetSetting.HomeRowFillColour, KeyboardStrings.HomeRowFillColour, KeyboardStrings.HomeRowColourTooltip),
-                colour(config, KeyboardRulesetSetting.HomeRowBorderColour, KeyboardStrings.HomeRowBorderColour, KeyboardStrings.HomeRowColourTooltip),
-                new KeySkinSettings(config),
+                    Text = KeyboardStrings.OpenKeyLookEditor,
+                    TooltipText = KeyboardStrings.OpenKeyLookEditorTooltip,
+                    Action = () => game?.PerformFromScreen(screen => screen.Push(new KeyLookEditor(config))),
+                },
                 header(KeyboardStrings.SectionGameplay),
                 new SettingsItemV2(new FormCheckBox
                 {
@@ -121,29 +108,5 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                 Margin = new MarginPadding { Left = 2, Top = 12, Bottom = 2 },
             },
         };
-
-        /// <summary>The key colours, offered in every colour picker's palette so matching colours are one click away.</summary>
-        private static readonly KeyboardRulesetSetting[] key_colours =
-        {
-            KeyboardRulesetSetting.KeyFillColour,
-            KeyboardRulesetSetting.KeyBorderColour,
-            KeyboardRulesetSetting.HomeRowFillColour,
-            KeyboardRulesetSetting.HomeRowBorderColour,
-        };
-
-        private static SettingsItemV2 colour(KeyboardRulesetConfigManager config, KeyboardRulesetSetting setting, LocalisableString caption,
-                                             LocalisableString hint = default)
-        {
-            var control = new FormColour
-            {
-                Caption = caption,
-                HintText = hint,
-                Current = config.GetColourBindable(setting),
-            };
-
-            control.Suggestions.AddRange(key_colours.Select(c => config.GetColour(c).Opacity(1)).Distinct());
-
-            return new SettingsItemV2(control);
-        }
     }
 }

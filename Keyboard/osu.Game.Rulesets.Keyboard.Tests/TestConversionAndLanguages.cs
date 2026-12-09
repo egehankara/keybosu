@@ -357,13 +357,23 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             nameof(KeyboardStrings.DefaultKeySkin),
             nameof(KeyboardStrings.SectionKeyboard), nameof(KeyboardStrings.SectionKeyLook),
             nameof(KeyboardStrings.SectionGameplay), nameof(KeyboardStrings.SectionSupport),
+            nameof(KeyboardStrings.KeyLookEditor),
+            nameof(KeyboardStrings.OpenKeyLookEditor),
+            nameof(KeyboardStrings.OpenKeyLookEditorTooltip),
+            nameof(KeyboardStrings.SaveKeyLook),
+            nameof(KeyboardStrings.ResetKeyLook),
+            nameof(KeyboardStrings.ExitKeyLookEditor),
+            nameof(KeyboardStrings.SectionShape),
+            nameof(KeyboardStrings.SectionColours),
+            nameof(KeyboardStrings.SectionSkins),
+            nameof(KeyboardStrings.UnsavedChanges),
         };
 
         [Test]
         public void TestEveryLanguageTranslatesEveryText()
         {
             var keys = KeyboardStrings.AllKeys.ToList();
-            Assert.That(keys, Has.Count.EqualTo(51));
+            Assert.That(keys, Has.Count.EqualTo(61));
 
             foreach (string language in KeyboardStrings.Languages)
             {

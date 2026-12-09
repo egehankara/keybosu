@@ -77,6 +77,13 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             if (style == null)
                 return false;
 
+            Apply(style);
+            return true;
+        }
+
+        /// <summary>Puts <paramref name="style"/> into the key look settings.</summary>
+        public void Apply(KeyStyle style)
+        {
             config.SetValue(KeyboardRulesetSetting.KeyGap, style.Gap);
             config.SetValue(KeyboardRulesetSetting.KeyCornerRadius, style.CornerRadius);
             config.SetValue(KeyboardRulesetSetting.KeyBorderThickness, style.BorderThickness);
@@ -84,7 +91,6 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             config.SetValue(KeyboardRulesetSetting.KeyBorderColour, style.Border.ToHex());
             config.SetValue(KeyboardRulesetSetting.HomeRowFillColour, style.HomeRowFill.ToHex());
             config.SetValue(KeyboardRulesetSetting.HomeRowBorderColour, style.HomeRowBorder.ToHex());
-            return true;
         }
 
         private static bool isDefault(string name) => sameName(name.Trim(), DEFAULT_NAME);

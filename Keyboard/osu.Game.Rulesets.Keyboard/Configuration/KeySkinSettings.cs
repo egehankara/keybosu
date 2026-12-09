@@ -16,6 +16,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
     /// <summary>
     /// Choosing, saving and deleting key skins (see <see cref="KeySkins"/>).
     /// Choosing a skin puts its look into the key look settings; saving stores whatever those settings are now.
+    /// The settings panel shows only the list; the key look editor also shows the name box and the save and delete buttons.
     /// </summary>
     public partial class KeySkinSettings : FillFlowContainer
     {
@@ -34,9 +35,12 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
         private Bindable<string> selected = null!;
         private readonly Bindable<string> newName = new Bindable<string>(string.Empty);
 
-        public KeySkinSettings(KeyboardRulesetConfigManager config)
+        private readonly bool editing;
+
+        public KeySkinSettings(KeyboardRulesetConfigManager config, bool editing = true)
         {
             this.config = config;
+            this.editing = editing;
             Skins = new KeySkins(config);
 
             RelativeSizeAxes = Axes.X;
@@ -67,6 +71,13 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                     // "Default" is one of the skins here, not a value to revert to.
                     ShowRevertToDefaultButton = false,
                 },
+            };
+
+            if (!editing)
+                return;
+
+            AddRange(new Drawable[]
+            {
                 new SettingsItemV2(NameBox = new FormTextBox
                 {
                     Caption = KeyboardStrings.KeySkinName,
@@ -87,7 +98,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                     Text = KeyboardStrings.DeleteKeySkin,
                     Action = delete,
                 },
-            };
+            });
         }
 
         protected override void LoadComplete()
@@ -98,10 +109,13 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             selected.BindValueChanged(e =>
             {
                 Skins.Apply(e.NewValue);
-                updateButtons();
+
+                if (editing)
+                    updateButtons();
             });
 
-            newName.BindValueChanged(_ => updateButtons(), true);
+            if (editing)
+                newName.BindValueChanged(_ => updateButtons(), true);
         }
 
         private void save()
