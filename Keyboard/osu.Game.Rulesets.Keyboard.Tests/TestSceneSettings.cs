@@ -7,6 +7,7 @@ using osu.Framework.Allocation;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Cursor;
 using osu.Framework.Graphics.UserInterface;
+using osu.Game.Graphics.Containers;
 using osu.Game.Graphics.Sprites;
 using osu.Game.Graphics.UserInterfaceV2;
 using osu.Framework.Testing;
@@ -38,11 +39,13 @@ namespace osu.Game.Rulesets.Keyboard.Tests
                 Child = section = new KeyboardSettingsSubsection(new KeyboardRuleset()) { Width = 0.4f },
             });
             AddUntilStep("loaded", () => section.IsLoaded);
-            AddAssert("six settings in osu!'s current settings style", () => section.ChildrenOfType<SettingsItemV2>().Count() == 6);
+            AddAssert("seven settings in osu!'s current settings style", () => section.ChildrenOfType<SettingsItemV2>().Count() == 7);
             AddAssert("colours are left to the editor", () => !section.ChildrenOfType<FormColour>().Any());
             AddAssert("a preview of the keyboard", () => section.ChildrenOfType<KeyboardPreview>().Count() == 1);
-            AddAssert("a button opens the key look editor and feedback leads to the project", () =>
-                section.ChildrenOfType<SettingsButtonV2>().Count(b => b.GetType() == typeof(SettingsButtonV2)) == 2 && KeyboardRuleset.PROJECT_URL == "https://github.com/egehankara/keybosu");
+            AddAssert("buttons: key look editor, report a bug, give feedback", () =>
+                section.ChildrenOfType<SettingsButtonV2>().Count(b => b.GetType() == typeof(SettingsButtonV2)) == 3);
+            AddAssert("the version is at the bottom", () => section.ChildrenOfType<OsuSpriteText>().Any(t => t.Text.ToString() == $"keybosu! v{KeyboardRuleset.VERSION}"));
+            AddAssert("a link to the project", () => section.ChildrenOfType<LinkFlowContainer>().Count() == 1);
             AddAssert("skins like osu!: list, then rename, new and delete", () =>
             {
                 var skins = section.ChildrenOfType<KeySkinSettings>().Single();

@@ -82,6 +82,9 @@ Under *Settings → Ruleset → keybosu!*. They apply the next time a map starts
 | **Highlight home row keys** | Gives the eight keys your fingers rest on a lighter colour. |
 | **Show judgements** | Great / Ok / Meh / Miss under the key you pressed. |
 | **Show follow points** | The points that lead from each note to the next. |
+| **Check for new versions** | Each time osu! starts, asks GitHub whether a newer keybosu! is out. On by default. |
+
+The buttons under **Support** report a bug or send an idea, with your versions already filled in.
 
 Everything is translated into the 39 languages osu! supports and follows osu!'s own language setting.
 

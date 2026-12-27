@@ -5,6 +5,7 @@ using osu.Framework.Allocation;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
 using osu.Game.Graphics;
+using osu.Game.Graphics.Containers;
 using osu.Game.Graphics.Sprites;
 using osu.Framework.Localisation;
 using osu.Framework.Platform;
@@ -13,6 +14,7 @@ using osu.Game.Graphics.UserInterfaceV2;
 using osu.Game.Overlays;
 using osu.Game.Overlays.Settings;
 using osu.Game.Rulesets.Keyboard.Localisation;
+using osu.Game.Rulesets.Keyboard.Online;
 
 namespace osu.Game.Rulesets.Keyboard.Configuration
 {
@@ -32,8 +34,9 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
         private OsuGame? game { get; set; }
 
         [BackgroundDependencyLoader]
-        private void load(GameHost host)
+        private void load(GameHost host, OverlayColourProvider colours)
         {
+            LinkFlowContainer starNote;
             var config = (KeyboardRulesetConfigManager)Config;
 
             Children = new Drawable[]
@@ -81,12 +84,58 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                     Current = config.GetBindable<bool>(KeyboardRulesetSetting.ShowFollowPoints),
                 }),
                 header(KeyboardStrings.SectionSupport),
+                new SettingsItemV2(new FormCheckBox
+                {
+                    Caption = KeyboardStrings.CheckForUpdates,
+                    HintText = KeyboardStrings.CheckForUpdatesHint,
+                    Current = config.GetBindable<bool>(KeyboardRulesetSetting.CheckForUpdates),
+                }),
                 new SettingsButtonV2
                 {
-                    Text = KeyboardStrings.Feedback,
-                    Action = () => host.OpenUrlExternally(KeyboardRuleset.PROJECT_URL),
+                    Text = KeyboardStrings.ReportBug,
+                    TooltipText = KeyboardStrings.ReportBugTooltip,
+                    Action = () => openIssue(Feedback.BUG_TEMPLATE),
+                },
+                new SettingsButtonV2
+                {
+                    Text = KeyboardStrings.GiveFeedback,
+                    TooltipText = KeyboardStrings.GiveFeedbackTooltip,
+                    Action = () => openIssue(Feedback.FEEDBACK_TEMPLATE),
+                },
+                new Container
+                {
+                    RelativeSizeAxes = Axes.X,
+                    AutoSizeAxes = Axes.Y,
+                    Padding = SettingsPanel.CONTENT_PADDING,
+                    Child = starNote = new LinkFlowContainer(t => t.Font = OsuFont.Torus.With(size: 14))
+                    {
+                        RelativeSizeAxes = Axes.X,
+                        AutoSizeAxes = Axes.Y,
+                        Margin = new MarginPadding { Left = 2, Vertical = 4 },
+                    },
+                },
+                new Container
+                {
+                    RelativeSizeAxes = Axes.X,
+                    AutoSizeAxes = Axes.Y,
+                    Padding = SettingsPanel.CONTENT_PADDING,
+                    Child = new OsuSpriteText
+                    {
+                        Text = $"keybosu! v{KeyboardRuleset.VERSION}",
+                        Font = OsuFont.Torus.With(size: 12),
+                        Colour = colours.Foreground1,
+                        Margin = new MarginPadding { Left = 2, Bottom = 4 },
+                    },
                 },
             };
+
+            // The ask for a star, with the way to give one: the project's page.
+            starNote.AddText(KeyboardStrings.StarNote);
+            starNote.NewLine();
+            starNote.AddLink(KeyboardStrings.OpenGitHub, () => ExternalOpener.OpenUrl(host, KeyboardRuleset.PROJECT_URL), KeyboardRuleset.PROJECT_URL);
+
+            void openIssue(string template)
+                => ExternalOpener.OpenUrl(host, Feedback.NewIssueUrl(template, game?.Version, config.Get<KeyboardLayoutType>(KeyboardRulesetSetting.Layout)));
         }
 
         /// <summary>A category title between groups of settings.</summary>

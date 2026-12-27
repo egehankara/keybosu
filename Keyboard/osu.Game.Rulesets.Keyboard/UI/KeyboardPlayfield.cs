@@ -164,6 +164,15 @@ namespace osu.Game.Rulesets.Keyboard.UI
             });
         }
 
+        // The mouse has no part in the game. With no cursor of its own, osu! would keep its menu cursor on, which moves and
+        // makes a sound on every click; this one shows nothing. The menu cursor is back in the pause menu and in replays.
+        protected override GameplayCursorContainer CreateCursor() => new HiddenCursorContainer();
+
+        private partial class HiddenCursorContainer : GameplayCursorContainer
+        {
+            protected override Drawable CreateCursor() => Empty();
+        }
+
         private KeyLabel createLabel(KeyDefinition key, bool highlightHomeRow)
         {
             var label = new KeyLabel(key, Layout, highlightHomeRow, IsInUse(key));

@@ -1,0 +1,32 @@
+name: Bug report
+description: Something in keybosu! does not work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      placeholder: |
+        1. Pick a map...
+        2. ...
+  - type: textarea
+    id: environment
+    attributes:
+      label: Versions
+      description: Filled in by keybosu!'s "Report a bug" button. If you came here another way, write your keybosu! and osu! versions and your keyboard layout.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: If osu! showed an error, osu!'s logs help (Settings > Debug > Open logs folder, the newest runtime log).
+      render: text

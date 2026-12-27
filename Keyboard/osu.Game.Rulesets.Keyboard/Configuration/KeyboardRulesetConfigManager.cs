@@ -30,6 +30,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
         KeyBorderFade,
         UnusedKeyOpacity,
         KeyPressColour,
+        CheckForUpdates,
     }
 
     /// <summary>Which point of the keyboard sits exactly in the middle of the screen.</summary>
@@ -65,6 +66,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             SetDefault(KeyboardRulesetSetting.Centring, KeyboardCentring.WholeKeyboard);
             SetDefault(KeyboardRulesetSetting.ShowJudgements, true);
             SetDefault(KeyboardRulesetSetting.ShowFollowPoints, true);
+            SetDefault(KeyboardRulesetSetting.CheckForUpdates, true);
 
             var style = KeyStyle.DEFAULT;
             SetDefault(KeyboardRulesetSetting.KeyGap, style.Gap, 0f, 15f, 0.5f);

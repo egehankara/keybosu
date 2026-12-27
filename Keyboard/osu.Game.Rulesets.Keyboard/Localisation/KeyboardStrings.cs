@@ -72,7 +72,17 @@ namespace osu.Game.Rulesets.Keyboard.Localisation
         /// <summary>Appended to every setting's tooltip.</summary>
         public static LocalisableString AppliesNextMap => get(nameof(AppliesNextMap));
 
-        public static LocalisableString Feedback => get(nameof(Feedback));
+        public static LocalisableString CheckForUpdates => get(nameof(CheckForUpdates));
+        public static LocalisableString CheckForUpdatesHint => get(nameof(CheckForUpdatesHint));
+        public static LocalisableString ReportBug => get(nameof(ReportBug));
+        public static LocalisableString ReportBugTooltip => get(nameof(ReportBugTooltip));
+        public static LocalisableString GiveFeedback => get(nameof(GiveFeedback));
+        public static LocalisableString GiveFeedbackTooltip => get(nameof(GiveFeedbackTooltip));
+        public static LocalisableString StarNote => get(nameof(StarNote));
+        public static LocalisableString OpenGitHub => get(nameof(OpenGitHub));
+
+        /// <summary>The notification that a newer version is out.</summary>
+        public static LocalisableString NewVersion(string version) => new LocalisableString(new KeyboardLocalisedString(nameof(NewVersion)) { Argument = version });
 
         // On the playfield
         public static LocalisableString KeySpace => get(nameof(KeySpace));
@@ -226,16 +236,21 @@ namespace osu.Game.Rulesets.Keyboard.Localisation
     {
         public IReadOnlyList<string> Keys { get; }
 
+        /// <summary>What goes in the place of {0} in the text, if it has one.</summary>
+        public string? Argument { get; init; }
+
         public KeyboardLocalisedString(params string[] keys)
         {
             Keys = keys;
         }
 
         public string GetLocalised(LocalisationParameters parameters)
-            => string.Join(" ", Keys.Select(k => KeyboardStrings.Translate(k, parameters.Store?.EffectiveCulture.Name)));
+            => resolve(parameters.Store?.EffectiveCulture.Name);
 
-        public bool Equals(ILocalisableStringData? other) => other is KeyboardLocalisedString s && s.Keys.SequenceEqual(Keys);
+        public bool Equals(ILocalisableStringData? other) => other is KeyboardLocalisedString s && s.Keys.SequenceEqual(Keys) && s.Argument == Argument;
 
-        public override string ToString() => string.Join(" ", Keys.Select(k => KeyboardStrings.Translate(k, null)));
+        public override string ToString() => resolve(null);
+
+        private string resolve(string? language) => string.Join(" ", Keys.Select(k => KeyboardStrings.Translate(k, language))).Replace("{0}", Argument);
     }
 }

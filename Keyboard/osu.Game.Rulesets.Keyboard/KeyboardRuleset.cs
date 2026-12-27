@@ -4,6 +4,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using osu.Framework.Allocation;
+using osu.Framework.Platform;
+using osu.Game.Overlays;
+using osu.Game.Rulesets.Keyboard.Online;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Shapes;
@@ -107,8 +111,10 @@ namespace osu.Game.Rulesets.Keyboard
 
         public const string SHORT_NAME = "keyboard";
 
-        /// <summary>Where the "feedback" button in the settings leads.</summary>
         public const string PROJECT_URL = "https://github.com/egehankara/keybosu";
+
+        /// <summary>keybosu!'s version, such as "1.0.1" (set in the csproj).</summary>
+        public static readonly string VERSION = typeof(KeyboardRuleset).Assembly.GetName().Version!.ToString(3);
 
         // Each action is bound to its own physical key, taken from the layout (including keys only some keyboards have).
         // osu! also asks for the editor's bindings; this ruleset has no editor, so there are none.
@@ -156,6 +162,15 @@ namespace osu.Game.Rulesets.Keyboard
             /// </summary>
             public const float CORNER_SHARE = INNER_CORNER_RADIUS + FRAME_THICKNESS;
 
+            [Resolved]
+            private INotificationOverlay? notifications { get; set; }
+
+            [Resolved]
+            private IRulesetConfigCache? configCache { get; set; }
+
+            [Resolved]
+            private GameHost host { get; set; } = null!;
+
             private KeyBindingPanel? panelAwaitingWarning;
             private KeyBindingPanel? panelAwaitingEditorCleanup;
 
@@ -163,6 +178,10 @@ namespace osu.Game.Rulesets.Keyboard
             {
                 base.LoadComplete();
                 panelAwaitingWarning = panelAwaitingEditorCleanup = KeyBindingsWarning.FindPanelOf(this);
+
+                // osu! tells a ruleset nothing when it starts, but its toolbar shows this icon right then.
+                if ((configCache?.GetConfigFor(new KeyboardRuleset()) as KeyboardRulesetConfigManager)?.Get<bool>(KeyboardRulesetSetting.CheckForUpdates) == true)
+                    UpdateCheck.Start(notifications, host);
             }
 
             protected override void Update()
