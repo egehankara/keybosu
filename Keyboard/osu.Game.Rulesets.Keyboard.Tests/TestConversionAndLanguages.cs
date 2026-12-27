@@ -373,7 +373,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
         public void TestEveryLanguageTranslatesEveryText()
         {
             var keys = KeyboardStrings.AllKeys.ToList();
-            Assert.That(keys, Has.Count.EqualTo(61));
+            Assert.That(keys, Has.Count.EqualTo(62));
 
             foreach (string language in KeyboardStrings.Languages)
             {

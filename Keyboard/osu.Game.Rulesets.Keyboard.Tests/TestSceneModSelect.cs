@@ -28,7 +28,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
                                                         .ChildrenOfType<ModPanel>().Select(p => p.Mod.Acronym).ToArray();
 
             AddAssert("difficulty reduction", () => acronymsIn(ModType.DifficultyReduction), () => Is.EqualTo(new[] { "EZ", "NF", "HT", "DC" }));
-            AddAssert("difficulty increase", () => acronymsIn(ModType.DifficultyIncrease), () => Is.EqualTo(new[] { "HR", "SD", "PF", "DT", "NC", "HD", "OG" }));
+            AddAssert("difficulty increase", () => acronymsIn(ModType.DifficultyIncrease), () => Is.EqualTo(new[] { "HR", "SD", "PF", "DT", "NC", "HD", "OG", "EK" }));
             AddAssert("conversion", () => acronymsIn(ModType.Conversion), () => Is.EqualTo(new[] { "DA", "MR", "LH", "RH", "HM" }));
             AddAssert("automation", () => acronymsIn(ModType.Automation), () => Is.EqualTo(new[] { "AT", "CN" }));
             AddAssert("fun", () => acronymsIn(ModType.Fun), () => Is.EqualTo(new[] { "WU", "WD", "MU" }));

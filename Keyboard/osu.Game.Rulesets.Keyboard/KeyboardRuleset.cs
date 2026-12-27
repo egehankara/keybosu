@@ -70,6 +70,7 @@ namespace osu.Game.Rulesets.Keyboard
                         new KeyboardModNightcore(),
                         new KeyboardModHidden(),
                         new KeyboardModOriginalDensity(),
+                        new KeyboardModExactKeys(),
                     };
 
                 case ModType.Conversion:

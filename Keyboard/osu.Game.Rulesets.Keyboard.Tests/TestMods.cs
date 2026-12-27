@@ -31,7 +31,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
         public void TestModsAreGroupedLikeOsu()
         {
             Assert.That(acronymsFor(ModType.DifficultyReduction), Is.EqualTo(new[] { "EZ", "NF", "HT", "DC" }));
-            Assert.That(acronymsFor(ModType.DifficultyIncrease), Is.EqualTo(new[] { "HR", "SD", "PF", "DT", "NC", "HD", "OG" }));
+            Assert.That(acronymsFor(ModType.DifficultyIncrease), Is.EqualTo(new[] { "HR", "SD", "PF", "DT", "NC", "HD", "OG", "EK" }));
             Assert.That(acronymsFor(ModType.Conversion), Is.EqualTo(new[] { "DA", "MR", "LH", "RH", "HM" }));
             Assert.That(acronymsFor(ModType.Automation), Is.EqualTo(new[] { "AT", "CN" }));
             Assert.That(acronymsFor(ModType.Fun), Is.EqualTo(new[] { "WU", "WD", "MU" }));
@@ -56,6 +56,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             Assert.That(new KeyboardModRightHand().Icon, Is.Null);
             Assert.That(new KeyboardModHomeRow().Icon, Is.Null);
             Assert.That(new KeyboardModOriginalDensity().Icon, Is.Null);
+            Assert.That(new KeyboardModExactKeys().Icon, Is.Null);
         }
 
         [TestCase(typeof(KeyboardModDoubleTime), typeof(KeyboardModNightcore))]
@@ -80,7 +81,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             Assert.That(ModUtils.CheckCompatibleSet(new Mod[]
             {
                 new KeyboardModHardRock(), new KeyboardModHidden(), new KeyboardModNightcore(), new KeyboardModSuddenDeath(),
-                new KeyboardModMirror(), new KeyboardModLeftHand(), new KeyboardModOriginalDensity(),
+                new KeyboardModMirror(), new KeyboardModLeftHand(), new KeyboardModOriginalDensity(), new KeyboardModExactKeys(),
             }), Is.True);
         }
 

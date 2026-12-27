@@ -20,6 +20,7 @@ Every osu! beatmap you already have works: it is converted automatically.
 
 - A square grows inside a key. **Press that key when the square fills it.** The square brightens as the moment comes
   and is brightest exactly on time; if it starts to fade, you are late.
+- Hit a key **right next to it** by mistake? It still counts, one step lower: Ok instead of Great, Meh instead of Ok.
 - **Follow points** lead from each note to the next, like in osu!. They use your skin.
 - **Spinners** become a hold on the Space bar: keep Space down until the spinner ends.
 - Notes land near where they were in the original map: the top of the screen is the top letter row, the left is the left.
@@ -37,7 +38,7 @@ The mods you know from osu!, in the same groups, plus a few of keybosu!'s own.
 | Group | Mods |
 |---|---|
 | Difficulty reduction | Easy, No Fail, Half Time, Daycore |
-| Difficulty increase | Hard Rock, Sudden Death, Perfect, Double Time, Nightcore, Hidden, **Original Density** |
+| Difficulty increase | Hard Rock, Sudden Death, Perfect, Double Time, Nightcore, Hidden, **Original Density**, **Exact Keys** |
 | Conversion | Difficulty Adjust, Mirror, **Left Hand**, **Right Hand**, **Home Row** |
 | Automation | Autoplay, Cinema |
 | Fun | Wind Up, Wind Down, Muted |
@@ -46,6 +47,7 @@ keybosu!'s own mods:
 
 - **Original Density** – maps are made easier by default (very fast notes are thinned out, and the keys at the far
   edges are used less). This mod gives you every note of the map, on every key, at the map's own speed.
+- **Exact Keys** – only the right key counts: pressing a key next to it does nothing.
 - **Left Hand / Right Hand** – every note lands on one half of the keyboard, for playing with one hand.
 - **Home Row** – every note lands on the eight keys your fingers rest on (A S D F and J K L ; on a QWERTY keyboard).
 - **Mirror** – the map flipped left to right.
@@ -149,10 +151,11 @@ keybosu! is a fan-made ruleset and is not affiliated with ppy.
 büyür; kare tuşu doldurduğu anda o tuşa basarsın. Elindeki bütün osu! haritaları otomatik olarak dönüştürülür.
 
 - **Nasıl oynanır:** Kare dolarken parlar ve tam zamanında en parlak hâline gelir; solmaya başladıysa geç kaldın.
-  Follow point'ler bir notadan sonrakine yol gösterir. Spinner'larda Boşluk tuşuna basılı tutarsın.
+  Follow point'ler bir notadan sonrakine yol gösterir. Spinner'larda Boşluk tuşuna basılı tutarsın. Yanlışlıkla hemen
+  yandaki tuşa basarsan nota yine sayılır, ama bir kademe düşük: Great yerine Ok, Ok yerine Meh.
 - **Modlar:** osu!'daki modlar aynı gruplarda (Easy, Hard Rock, Double Time, Nightcore, Hidden, Sudden Death...).
-  keybosu!'ya özel olanlar: **Original Density** (haritanın bütün notaları), **Left Hand / Right Hand** (tek elle),
-  **Home Row** (sadece parmakların durduğu sekiz tuş) ve **Mirror**.
+  keybosu!'ya özel olanlar: **Original Density** (haritanın bütün notaları), **Exact Keys** (yandaki tuşlar
+  sayılmaz), **Left Hand / Right Hand** (tek elle), **Home Row** (sadece parmakların durduğu sekiz tuş) ve **Mirror**.
 - **Videolar:** [Oynanış videosu](https://youtu.be/TPU9UsV1yOU) · [İkinci video](https://youtu.be/KfI2sbvGv0E)
 - **Kurulum:** [Son sürümden](../../releases/latest) `osu.Game.Rulesets.Keybosu.dll` dosyasını indir, osu!lazer veri
   klasöründeki `rulesets` klasörüne koy (Windows: `%AppData%\osu\rulesets\`, Linux: `~/.local/share/osu/rulesets/`),

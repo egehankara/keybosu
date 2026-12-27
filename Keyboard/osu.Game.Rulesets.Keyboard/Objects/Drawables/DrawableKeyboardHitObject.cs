@@ -52,8 +52,11 @@ namespace osu.Game.Rulesets.Keyboard.Objects.Drawables
             Origin = Anchor.Centre;
         }
 
+        [Resolved]
+        private KeyboardPlayfield playfield { get; set; } = null!;
+
         [BackgroundDependencyLoader]
-        private void load(KeyboardPlayfield playfield)
+        private void load()
         {
             // Where this note lives depends on the keyboard shape chosen in settings, which the playfield knows.
             var layout = playfield.Layout;
@@ -149,8 +152,43 @@ namespace osu.Game.Rulesets.Keyboard.Objects.Drawables
             if (e.Action != HitObject.Key || Judged)
                 return false;
 
+            // Far too early for this note: the press may have been meant for a note on a key next to this one.
+            if (HitObject.HitWindows.ResultFor(TimeOffset) == HitResult.Miss && playfield.HitNeighbourOf(e.Action))
+                return true;
+
             return UpdateResult(true);
         }
+
+        /// <summary>How late it is for this note, in ms (negative: early).</summary>
+        public double TimeOffset => Time.Current - HitObject.StartTime;
+
+        /// <summary>
+        /// What pressing a key next to this note's key gives right now: one step less than the key itself. None when that is
+        /// not a hit; the note then stays, so it can still be hit with its own key.
+        /// </summary>
+        public HitResult NeighbourResult
+        {
+            get
+            {
+                // Like UpdateResult: nothing is judged while rewinding.
+                if (Judged || Time.Elapsed < 0)
+                    return HitResult.None;
+
+                switch (HitObject.HitWindows.ResultFor(TimeOffset))
+                {
+                    case HitResult.Great:
+                        return HitResult.Ok;
+
+                    case HitResult.Ok:
+                        return HitResult.Meh;
+
+                    default:
+                        return HitResult.None;
+                }
+            }
+        }
+
+        public void HitByNeighbour() => ApplyResult(NeighbourResult);
 
         public void OnReleased(KeyBindingReleaseEvent<KeyboardAction> e)
         {

@@ -20,6 +20,12 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             }
         }
 
+        [TestCase(KeyboardAction.S, new[] { KeyboardAction.W, KeyboardAction.E, KeyboardAction.A, KeyboardAction.D, KeyboardAction.Z, KeyboardAction.X })]
+        [TestCase(KeyboardAction.Q, new[] { KeyboardAction.W, KeyboardAction.A })]
+        [TestCase(KeyboardAction.Space, new KeyboardAction[0])]
+        public void TestNeighbours(KeyboardAction key, KeyboardAction[] expected)
+            => Assert.That(KeyboardLayout.Default.Keys.Select(k => k.Action).Where(a => KeyboardLayout.Default.AreNeighbours(key, a)), Is.EquivalentTo(expected));
+
         [TestCaseSource(nameof(allCombinations))]
         public void TestNothingOverlapsAndNothingIsNegative(KeyboardLayoutType layoutType, KeyboardType type)
         {

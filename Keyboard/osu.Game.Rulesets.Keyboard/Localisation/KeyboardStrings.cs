@@ -86,6 +86,7 @@ namespace osu.Game.Rulesets.Keyboard.Localisation
         public static LocalisableString ModLeftHandDescription => get(nameof(ModLeftHandDescription));
         public static LocalisableString ModRightHandDescription => get(nameof(ModRightHandDescription));
         public static LocalisableString ModHomeRowDescription => get(nameof(ModHomeRowDescription));
+        public static LocalisableString ModExactKeysDescription => get(nameof(ModExactKeysDescription));
 
         // Key bindings panel
         public static LocalisableString KeyBindingsHint => get(nameof(KeyBindingsHint));

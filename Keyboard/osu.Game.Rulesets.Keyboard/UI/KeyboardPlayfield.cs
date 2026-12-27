@@ -7,6 +7,8 @@ using System.Linq;
 using osu.Framework.Allocation;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
+using osu.Framework.Input.Bindings;
+using osu.Framework.Input.Events;
 using osu.Game.Rulesets.Judgements;
 using osu.Game.Rulesets.Mods;
 using osu.Game.Rulesets.Keyboard.Configuration;
@@ -22,7 +24,7 @@ using osuTK;
 namespace osu.Game.Rulesets.Keyboard.UI
 {
     [Cached]
-    public partial class KeyboardPlayfield : Playfield
+    public partial class KeyboardPlayfield : Playfield, IKeyBindingHandler<KeyboardAction>
     {
         /// <summary>
         /// Size of one key in the keyboard's own coordinate space. The whole keyboard is laid out in a fixed-size space
@@ -51,10 +53,14 @@ namespace osu.Game.Rulesets.Keyboard.UI
         /// <summary>Whether the map is limited to the home row by Home Row.</summary>
         public bool HomeRowOnly { get; }
 
+        /// <summary>Whether only a note's own key hits it (Exact Keys).</summary>
+        private readonly bool exactKeys;
+
         public KeyboardPlayfield(IReadOnlyList<Mod>? mods = null)
         {
             OneHand = mods?.OfType<KeyboardModOneHand>().FirstOrDefault()?.Hand;
             HomeRowOnly = mods?.OfType<KeyboardModHomeRow>().Any() == true;
+            exactKeys = mods?.OfType<KeyboardModExactKeys>().Any() == true;
         }
 
         /// <summary>
@@ -176,6 +182,30 @@ namespace osu.Game.Rulesets.Keyboard.UI
             // show through and make both unreadable, so hide it until the spinner is over.
             bool spinnerOnScreen = HitObjectContainer.AliveObjects.OfType<DrawableKeyboardSpinner>().Any(s => !s.Judged);
             spaceLabel?.SetLabelVisible(!spinnerOnScreen);
+        }
+
+        /// <summary>Notes get a press before the playfield does, so this one hit no note on its own key.</summary>
+        public bool OnPressed(KeyBindingPressEvent<KeyboardAction> e) => HitNeighbourOf(e.Action);
+
+        public void OnReleased(KeyBindingReleaseEvent<KeyboardAction> e)
+        {
+        }
+
+        /// <summary>
+        /// Hits the note closest in time on a key next to <paramref name="pressed"/>, for one step less than its own key gives.
+        /// Returns whether there was one.
+        /// </summary>
+        public bool HitNeighbourOf(KeyboardAction pressed)
+        {
+            if (exactKeys)
+                return false;
+
+            var note = HitObjectContainer.AliveObjects.OfType<DrawableKeyboardHitObject>()
+                                         .Where(n => n.NeighbourResult != HitResult.None && Layout.AreNeighbours(pressed, n.HitObject.Key))
+                                         .MinBy(n => Math.Abs(n.TimeOffset));
+
+            note?.HitByNeighbour();
+            return note != null;
         }
 
         private void onNewResult(DrawableHitObject judgedObject, JudgementResult result)

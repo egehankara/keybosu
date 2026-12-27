@@ -327,6 +327,14 @@ namespace osu.Game.Rulesets.Keyboard
         public bool Contains(KeyboardAction action) => byAction.ContainsKey(action);
 
         /// <summary>
+        /// Whether two keys touch, side by side or diagonally: centres at most 1.25 apart, while the nearest keys that do not
+        /// touch are 1.6 apart. Space has no neighbours: it is only for spinners.
+        /// </summary>
+        public bool AreNeighbours(KeyboardAction a, KeyboardAction b)
+            => a != b && a != KeyboardAction.Space && b != KeyboardAction.Space && Contains(a) && Contains(b)
+               && Vector2.Distance(this[a].Centre, this[b].Centre) < 1.5f;
+
+        /// <summary>
         /// Use when only the identity of the 33 shared keys matters (conversion). Positions of those keys are
         /// stable enough for that; for drawing, always use the layout chosen in settings.
         /// </summary>
