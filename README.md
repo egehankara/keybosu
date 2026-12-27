@@ -25,7 +25,7 @@ Every osu! beatmap you already have works: it is converted automatically.
 - **Follow points** lead from each note to the next, like in osu!. They use your skin.
 - **Spinners** become a hold on the Space bar: keep Space down until the spinner ends.
 - Notes land near where they were in the original map: the top of the screen is the top letter row, the left is the left.
-- Timing and scoring are the same as osu!: Great, Ok, Meh and Miss, shown under the key you pressed with your skin's
+- Timing and scoring are the same as osu!: Great, Ok, Meh and Miss, shown under the note's letter with your skin's
   own graphics. Note colours are your skin's (or the map's) combo colours.
 - The game reads keys by where they are, not by what they type, so any keyboard language works. Pick what is printed
   on your keys in the settings.
@@ -74,24 +74,32 @@ If you still have a very old `osu.Game.Rulesets.Keyboard.dll` in that folder, de
 
 Under *Settings → Ruleset → keybosu!*. They apply the next time a map starts.
 
-![keybosu!'s settings in osu!lazer: keyboard layout, keyboard type, screen centre and three switches](docs/images/settings.png)
+<img src="docs/images/settings.png" width="380" alt="keybosu!'s settings in osu!lazer: keyboard, key look with a small preview, gameplay and support">
 
 | Setting | What it does |
 |---|---|
 | **Keyboard layout** | What is printed on the keys: 29 layouts, from English QWERTY to Turkish F, AZERTY, Dvorak and more. |
 | **Screen centre** | Which part of the keyboard sits in the middle of the screen: the whole keyboard, the Space bar, or the point between your index fingers. |
 | **Highlight home row keys** | Gives the eight keys your fingers rest on a lighter colour. |
-| **Key look** | The skin of the keys: five built-in ones and your own. |
-| **Show judgements** | Great / Ok / Meh / Miss under the key you pressed. |
+| **Key skin** | How the keys look: five built-in skins (Default, Sakura, Typewriter, Beige, Outline) and your own. |
+| **Show judgements** | Great / Ok / Meh / Miss under the note's letter. |
 | **Show follow points** | The points that lead from each note to the next. |
 | **Check for new versions** | Each time osu! starts, asks GitHub whether a newer keybosu! is out. On by default. |
-
-**Open key look editor** shows a big, live keyboard. Click a key to change the colours of all keys, the home row or only
-that key. Changes save themselves, every step can be undone, and a skin can be shared as a code.
 
 The buttons under **Support** report a bug or send an idea, with your versions already filled in.
 
 Everything is translated into the 39 languages osu! supports and follows osu!'s own language setting.
+
+## Your own key skin
+
+*Open key look editor* in the settings shows a big, live keyboard with example notes.
+
+![The key look editor: the Sakura skin with the home row selected and its colours on the right](docs/images/key-look-editor.png)
+
+- **Click a key** and choose what to change: all keys, the home row or only that key.
+- Change the colours of the keys, their edges and letters, and the gap, corners and edge thickness.
+- Changes save themselves. Changing a built-in skin makes a copy, and every step can be undone (Ctrl+Z).
+- **Share** copies your skin as a code; a friend adds it with **Import**.
 
 ## Good to know
 
@@ -170,6 +178,8 @@ büyür; kare tuşu doldurduğu anda o tuşa basarsın. Elindeki bütün osu! ha
   klasöründeki `rulesets` klasörüne koy (Windows: `%AppData%\osu\rulesets\`, Linux: `~/.local/share/osu/rulesets/`),
   oyunu yeniden başlat.
 - **Ayarlar:** Klavye düzeni (Türkçe Q ve F dahil 29 düzen), ekran merkezi, temel sıra vurgusu, isabet
-  dereceleri ve follow point'ler. Hepsi osu!'nun desteklediği 39 dile çevrili.
+  dereceleri, follow point'ler ve yeni sürüm denetimi. Hepsi osu!'nun desteklediği 39 dile çevrili.
+- **Tuş görünümü:** Beş hazır skin var, editörde kendininkini de yapabilirsin. Tuşa tıkla; bütün tuşların, temel
+  sıranın ya da sadece o tuşun renklerini değiştir. Skinini kod olarak arkadaşınla paylaşabilirsin.
 - Özel rulesetler PP vermez. Çevirilerde hata görürsen [Crowdin](https://crowdin.com/project/keybosu) üzerinden
   düzeltebilirsin.
