@@ -46,12 +46,6 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                     HintText = KeyboardStrings.KeyboardLayoutTooltip,
                     Current = config.GetBindable<KeyboardLayoutType>(KeyboardRulesetSetting.Layout),
                 }),
-                new SettingsItemV2(new FormEnumDropdown<KeyboardType>
-                {
-                    Caption = KeyboardStrings.KeyboardType,
-                    HintText = KeyboardStrings.KeyboardTypeTooltip,
-                    Current = config.GetBindable<KeyboardType>(KeyboardRulesetSetting.KeyboardType),
-                }),
                 new SettingsItemV2(new FormEnumDropdown<KeyboardCentring>
                 {
                     Caption = KeyboardStrings.ScreenCentre,

@@ -19,10 +19,6 @@ namespace osu.Game.Rulesets.Keyboard.Localisation
         // Settings
         public static LocalisableString KeyboardLayout => get(nameof(KeyboardLayout));
         public static LocalisableString KeyboardLayoutTooltip => tooltip(nameof(KeyboardLayoutTooltip));
-        public static LocalisableString KeyboardType => get(nameof(KeyboardType));
-        public static LocalisableString KeyboardTypeTooltip => tooltip(nameof(KeyboardTypeTooltip));
-        public static LocalisableString TypeAnsi => get(nameof(TypeAnsi));
-        public static LocalisableString TypeIso => get(nameof(TypeIso));
         public static LocalisableString HighlightHomeRow => get(nameof(HighlightHomeRow));
         public static LocalisableString HighlightHomeRowTooltip => tooltip(nameof(HighlightHomeRowTooltip));
         public static LocalisableString ScreenCentre => get(nameof(ScreenCentre));
@@ -62,6 +58,14 @@ namespace osu.Game.Rulesets.Keyboard.Localisation
         public static LocalisableString OpenKeyLookEditor => get(nameof(OpenKeyLookEditor));
         public static LocalisableString SectionShape => get(nameof(SectionShape));
         public static LocalisableString SectionColours => get(nameof(SectionColours));
+        public static LocalisableString SectionEffects => get(nameof(SectionEffects));
+        public static LocalisableString KeyBorderFade => get(nameof(KeyBorderFade));
+        public static LocalisableString KeyBorderFadeTooltip => tooltip(nameof(KeyBorderFadeTooltip));
+        public static LocalisableString KeyPressColour => get(nameof(KeyPressColour));
+        public static LocalisableString KeyPressColourTooltip => get(nameof(KeyPressColourTooltip));
+        public static LocalisableString ColourOpacity => get(nameof(ColourOpacity));
+        public static LocalisableString UnusedKeyOpacity => get(nameof(UnusedKeyOpacity));
+        public static LocalisableString UnusedKeyOpacityTooltip => tooltip(nameof(UnusedKeyOpacityTooltip));
         public static LocalisableString OpenKeyLookEditorTooltip => tooltip(nameof(OpenKeyLookEditorTooltip));
         public static LocalisableString KeySkinTooltip => tooltip(nameof(KeySkinTooltip));
 

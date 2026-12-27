@@ -40,18 +40,17 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             return beatmap;
         }
 
-        [TestCase(KeyboardLayoutType.EnglishQwerty, KeyboardType.Ansi)]
-        [TestCase(KeyboardLayoutType.EnglishQwerty, KeyboardType.Iso)]
-        [TestCase(KeyboardLayoutType.TurkishQ, KeyboardType.Iso)]
-        [TestCase(KeyboardLayoutType.TurkishF, KeyboardType.Iso)]
-        [TestCase(KeyboardLayoutType.TurkishF, KeyboardType.Ansi)]
-        public void TestNotesSitInsideTheirKeys(KeyboardLayoutType layoutType, KeyboardType keyboardType)
+        [TestCase(KeyboardLayoutType.EnglishQwerty)]
+        [TestCase(KeyboardLayoutType.TurkishQ)]
+        [TestCase(KeyboardLayoutType.TurkishF)]
+        public void TestNotesSitInsideTheirKeys(KeyboardLayoutType layoutType)
         {
-            CreateTest(() => AddStep($"choose {layoutType} on {keyboardType}", () =>
+            var keyboardType = KeyboardLayout.TypeFor(layoutType);
+
+            CreateTest(() => AddStep($"choose {layoutType}", () =>
             {
                 var config = (KeyboardRulesetConfigManager)RulesetConfigs.GetConfigFor(new KeyboardRuleset())!;
                 config.SetValue(KeyboardRulesetSetting.Layout, layoutType);
-                config.SetValue(KeyboardRulesetSetting.KeyboardType, keyboardType);
             }));
 
             AddUntilStep("notes are on screen", () => Player.DrawableRuleset.Playfield.AllHitObjects.OfType<DrawableKeyboardHitObject>().Count() == 33);
@@ -63,7 +62,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
 
                 Assert.That(layout.LayoutType == layoutType && layout.KeyboardType == keyboardType,
                     $"wanted {layoutType}/{keyboardType} but playfield has {layout.LayoutType}/{layout.KeyboardType}; " +
-                    $"config now says {config.Get<KeyboardLayoutType>(KeyboardRulesetSetting.Layout)}/{config.Get<KeyboardType>(KeyboardRulesetSetting.KeyboardType)}");
+                    $"config now says {config.Get<KeyboardLayoutType>(KeyboardRulesetSetting.Layout)}");
             });
 
             AddAssert("every note is inside the keyboard and on its own key", () =>

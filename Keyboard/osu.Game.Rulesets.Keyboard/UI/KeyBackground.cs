@@ -58,7 +58,7 @@ namespace osu.Game.Rulesets.Keyboard.UI
 
             // Keys that notes never land on are drawn dim.
             if (dim)
-                Alpha = 0.35f;
+                Alpha = style.UnusedKeyOpacity / 100;
 
             RelativePositionAxes = Axes.Both;
             RelativeSizeAxes = Axes.Both;
@@ -73,9 +73,9 @@ namespace osu.Game.Rulesets.Keyboard.UI
                 RelativeSizeAxes = Axes.Both,
                 WantedCornerRadius = style.CornerRadius,
                 // Home row keys get a lighter, neutral grey face by default, like the contrasting keycaps on real keyboards.
-                // The edge fades towards the bottom, a little like light falling on a keycap.
+                // The edge can fade towards the bottom, a little like light falling on a keycap.
                 BorderThickness = style.BorderThickness,
-                BorderColour = ColourInfo.GradientVertical(edge, edge.MultiplyAlpha(0.32f)),
+                BorderColour = ColourInfo.GradientVertical(edge, edge.MultiplyAlpha(1 - style.BorderFade / 100)),
                 Child = new Box
                 {
                     RelativeSizeAxes = Axes.Both,

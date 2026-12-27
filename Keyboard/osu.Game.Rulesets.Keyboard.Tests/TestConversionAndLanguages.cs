@@ -358,18 +358,22 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             nameof(KeyboardStrings.SectionKeyboard), nameof(KeyboardStrings.SectionKeyLook),
             nameof(KeyboardStrings.SectionGameplay), nameof(KeyboardStrings.SectionSupport),
             nameof(KeyboardStrings.KeyLookEditor),
+            nameof(KeyboardStrings.KeyPressColour), nameof(KeyboardStrings.KeyPressColourTooltip), nameof(KeyboardStrings.ColourOpacity),
             nameof(KeyboardStrings.OpenKeyLookEditor),
             nameof(KeyboardStrings.OpenKeyLookEditorTooltip),
             nameof(KeyboardStrings.RenameKeySkin),
             nameof(KeyboardStrings.SectionShape),
             nameof(KeyboardStrings.SectionColours),
+            nameof(KeyboardStrings.SectionEffects),
+            nameof(KeyboardStrings.KeyBorderFade), nameof(KeyboardStrings.KeyBorderFadeTooltip),
+            nameof(KeyboardStrings.UnusedKeyOpacity), nameof(KeyboardStrings.UnusedKeyOpacityTooltip),
         };
 
         [Test]
         public void TestEveryLanguageTranslatesEveryText()
         {
             var keys = KeyboardStrings.AllKeys.ToList();
-            Assert.That(keys, Has.Count.EqualTo(57));
+            Assert.That(keys, Has.Count.EqualTo(61));
 
             foreach (string language in KeyboardStrings.Languages)
             {
@@ -401,7 +405,6 @@ namespace osu.Game.Rulesets.Keyboard.Tests
         [TestCase("es", nameof(KeyboardStrings.HoldSpace), "¡Mantén Espacio!")]
         [TestCase("hr-HR", nameof(KeyboardStrings.KeySpace), "Razmaknica")]
         [TestCase("nb", nameof(KeyboardStrings.KeySpace), "Mellomrom")]
-        [TestCase("ko", nameof(KeyboardStrings.KeyboardType), "키보드 종류")]
         [TestCase("xx", nameof(KeyboardStrings.KeyboardLayout), "Keyboard layout")]
         [TestCase(null, nameof(KeyboardStrings.KeyboardLayout), "Keyboard layout")]
         public void TestLanguageLookup(string? language, string key, string expected)
@@ -422,7 +425,6 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             Assert.That(names, Has.None.EqualTo(string.Empty));
             Assert.That(KeyboardLayoutType.TurkishQ.GetLocalisableDescription().ToString(), Is.EqualTo("Türkçe Q"));
             Assert.That(KeyboardLayoutType.Korean.GetLocalisableDescription().ToString(), Does.StartWith("한국어"));
-            Assert.That(KeyboardType.Iso.GetLocalisableDescription().ToString(), Does.StartWith("ISO"));
         }
 
         private static FakeCircle[] circles(int count, double spacing, float x = 256, float y = 192)

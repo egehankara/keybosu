@@ -7,7 +7,8 @@ using osu.Game.Rulesets.Keyboard.Configuration;
 namespace osu.Game.Rulesets.Keyboard.UI
 {
     /// <summary>
-    /// How the keys look: the gap between them, their shape and their colours. Read from settings when a map starts.
+    /// How the keys look: the gap between them, their shape, their colours and effects.
+    /// Fades and opacities are percentages (0–100). Read from settings when a map starts.
     /// Sizes are in the keyboard's own space, where one key is <see cref="KeyboardPlayfield.KEY_SIZE"/> wide.
     /// </summary>
     public record KeyStyle(
@@ -17,7 +18,10 @@ namespace osu.Game.Rulesets.Keyboard.UI
         Colour4 Fill,
         Colour4 Border,
         Colour4 HomeRowFill,
-        Colour4 HomeRowBorder)
+        Colour4 HomeRowBorder,
+        float BorderFade = 68,
+        Colour4? PressColour = null,
+        float UnusedKeyOpacity = 35)
     {
         /// <summary>
         /// The look keybosu! has always had. Colours are written as the #RRGGBBAA text they are saved as,
@@ -30,13 +34,19 @@ namespace osu.Game.Rulesets.Keyboard.UI
             Fill: Colour4.FromHex("0000008C"), // black, 55% opaque
             Border: Colour4.FromHex("FFFFFF40"), // white, 25% opaque
             HomeRowFill: Colour4.FromHex("5A5650E6"), // warm light grey, 90% opaque
-            HomeRowBorder: Colour4.FromHex("FFFFFF40"));
+            HomeRowBorder: Colour4.FromHex("FFFFFF40"),
+            BorderFade: 68, // the edge keeps 32% of its colour at the bottom, like light falling on a keycap
+            PressColour: Colour4.FromHex("FFFFFFFF"),
+            UnusedKeyOpacity: 35);
 
         /// <summary>
         /// Empty space on each side of a key, so the gap between two keys is twice this.
         /// Notes, letters and the press highlight use it too, so they always sit exactly on the key.
         /// </summary>
         public float CellPadding => Gap;
+
+        /// <summary>The colour a held key lights up in.</summary>
+        public Colour4 Press => PressColour ?? Colour4.White;
 
         public static KeyStyle FromConfig(KeyboardRulesetConfigManager config) => new KeyStyle(
             config.Get<float>(KeyboardRulesetSetting.KeyGap),
@@ -45,6 +55,9 @@ namespace osu.Game.Rulesets.Keyboard.UI
             config.GetColour(KeyboardRulesetSetting.KeyFillColour),
             config.GetColour(KeyboardRulesetSetting.KeyBorderColour),
             config.GetColour(KeyboardRulesetSetting.HomeRowFillColour),
-            config.GetColour(KeyboardRulesetSetting.HomeRowBorderColour));
+            config.GetColour(KeyboardRulesetSetting.HomeRowBorderColour),
+            config.Get<float>(KeyboardRulesetSetting.KeyBorderFade),
+            config.GetColour(KeyboardRulesetSetting.KeyPressColour),
+            config.Get<float>(KeyboardRulesetSetting.UnusedKeyOpacity));
     }
 }

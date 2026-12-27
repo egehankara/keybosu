@@ -76,7 +76,6 @@ Under *Settings → Ruleset → keybosu!*. They apply the next time a map starts
 | Setting | What it does |
 |---|---|
 | **Keyboard layout** | What is printed on the keys: 29 layouts, from English QWERTY to Turkish F, AZERTY, Dvorak and more. |
-| **Keyboard type** | ANSI (flat Enter) or ISO (tall Enter, with an extra key left of Z). |
 | **Screen centre** | Which part of the keyboard sits in the middle of the screen: the whole keyboard, the Space bar, or the point between your index fingers. |
 | **Highlight home row keys** | Gives the eight keys your fingers rest on a lighter colour. |
 | **Show judgements** | Great / Ok / Meh / Miss under the key you pressed. |
@@ -158,7 +157,7 @@ büyür; kare tuşu doldurduğu anda o tuşa basarsın. Elindeki bütün osu! ha
 - **Kurulum:** [Son sürümden](../../releases/latest) `osu.Game.Rulesets.Keybosu.dll` dosyasını indir, osu!lazer veri
   klasöründeki `rulesets` klasörüne koy (Windows: `%AppData%\osu\rulesets\`, Linux: `~/.local/share/osu/rulesets/`),
   oyunu yeniden başlat.
-- **Ayarlar:** Klavye düzeni (Türkçe Q ve F dahil 29 düzen), klavye türü, ekran merkezi, temel sıra vurgusu, isabet
+- **Ayarlar:** Klavye düzeni (Türkçe Q ve F dahil 29 düzen), ekran merkezi, temel sıra vurgusu, isabet
   dereceleri ve follow point'ler. Hepsi osu!'nun desteklediği 39 dile çevrili.
 - Özel rulesetler PP vermez. Çevirilerde hata görürsen [Crowdin](https://crowdin.com/project/keybosu) üzerinden
   düzeltebilirsin.

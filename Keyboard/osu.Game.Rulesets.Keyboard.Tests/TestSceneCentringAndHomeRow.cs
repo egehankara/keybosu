@@ -30,28 +30,27 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             HitObjects = { new KeyboardHitObject { Key = KeyboardAction.A, StartTime = 1000 } },
         };
 
-        private void play(KeyboardLayoutType layout, KeyboardType type, KeyboardCentring centring, bool homeRow = true)
+        private void play(KeyboardLayoutType layout, KeyboardCentring centring, bool homeRow = true)
         {
-            CreateTest(() => AddStep($"{layout} / {type} / {centring} / home row {homeRow}", () =>
+            CreateTest(() => AddStep($"{layout} / {centring} / home row {homeRow}", () =>
             {
                 var config = (KeyboardRulesetConfigManager)RulesetConfigs.GetConfigFor(new KeyboardRuleset())!;
                 config.SetValue(KeyboardRulesetSetting.Layout, layout);
-                config.SetValue(KeyboardRulesetSetting.KeyboardType, type);
                 config.SetValue(KeyboardRulesetSetting.Centring, centring);
                 config.SetValue(KeyboardRulesetSetting.HighlightHomeRow, homeRow);
             }));
             AddUntilStep("keys drawn", () => keys.Any() && keys.All(k => k.IsLoaded && k.DrawWidth > 0));
         }
 
-        [TestCase(KeyboardType.Ansi)]
-        [TestCase(KeyboardType.Iso)]
-        public void TestExtraKeysShowNoPressHighlight(KeyboardType type)
+        [TestCase(KeyboardLayoutType.EnglishQwerty)]
+        [TestCase(KeyboardLayoutType.TurkishQ)]
+        public void TestExtraKeysShowNoPressHighlight(KeyboardLayoutType layoutType)
         {
-            play(KeyboardLayoutType.TurkishQ, type, KeyboardCentring.WholeKeyboard);
+            play(layoutType, KeyboardCentring.WholeKeyboard);
 
             AddAssert("only playable keys light up", () =>
             {
-                var layout = KeyboardLayout.Create(KeyboardLayoutType.TurkishQ, type);
+                var layout = KeyboardLayout.Create(layoutType);
 
                 return layout.Keys.Any(k => !k.Playable)
                        && Player.DrawableRuleset.Playfield.ChildrenOfType<KeyPressHighlight>().Count() == layout.Keys.Count(k => k.Playable);
@@ -64,22 +63,17 @@ namespace osu.Game.Rulesets.Keyboard.Tests
 
         private static IEnumerable<TestCaseData> combinations()
         {
-            foreach (var (layout, type) in new[]
-                     {
-                         (KeyboardLayoutType.EnglishQwerty, KeyboardType.Ansi),
-                         (KeyboardLayoutType.TurkishQ, KeyboardType.Iso),
-                         (KeyboardLayoutType.TurkishF, KeyboardType.Ansi),
-                     })
+            foreach (var layout in new[] { KeyboardLayoutType.EnglishQwerty, KeyboardLayoutType.TurkishQ, KeyboardLayoutType.TurkishF })
             {
                 foreach (var centring in Enum.GetValues<KeyboardCentring>())
-                    yield return new TestCaseData(layout, type, centring).SetName($"{layout}_{type}_{centring}");
+                    yield return new TestCaseData(layout, centring).SetName($"{layout}_{centring}");
             }
         }
 
         [TestCaseSource(nameof(combinations))]
-        public void TestChosenPointIsInTheMiddleOfTheScreen(KeyboardLayoutType layout, KeyboardType type, KeyboardCentring centring)
+        public void TestChosenPointIsInTheMiddleOfTheScreen(KeyboardLayoutType layout, KeyboardCentring centring)
         {
-            play(layout, type, centring);
+            play(layout, centring);
 
             AddStep("measure", () =>
             {
@@ -120,7 +114,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
         [Test]
         public void TestLettersAreDrawnAboveTheNotes()
         {
-            play(KeyboardLayoutType.TurkishQ, KeyboardType.Iso, KeyboardCentring.WholeKeyboard);
+            play(KeyboardLayoutType.TurkishQ, KeyboardCentring.WholeKeyboard);
 
             AddAssert("every key and shape has a letter", () =>
             {
@@ -140,7 +134,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
         [Test]
         public void TestHomeRowIsHighlightedWhenOn()
         {
-            play(KeyboardLayoutType.TurkishQ, KeyboardType.Iso, KeyboardCentring.WholeKeyboard);
+            play(KeyboardLayoutType.TurkishQ, KeyboardCentring.WholeKeyboard);
 
             AddAssert("exactly the eight home row keys are highlighted", () =>
                 keys.Where(k => k.IsHomeRowHighlighted).Select(k => k.Action!.Value).OrderBy(a => a).SequenceEqual(KeyboardLayout.HOME_ROW.OrderBy(a => a)));
@@ -151,7 +145,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
         [Test]
         public void TestHomeRowIsPlainWhenOff()
         {
-            play(KeyboardLayoutType.TurkishQ, KeyboardType.Iso, KeyboardCentring.WholeKeyboard, homeRow: false);
+            play(KeyboardLayoutType.TurkishQ, KeyboardCentring.WholeKeyboard, homeRow: false);
 
             AddAssert("no key is highlighted", () => !keys.Any(k => k.IsHomeRowHighlighted));
             AddAssert("F and J still have their bumps", () =>

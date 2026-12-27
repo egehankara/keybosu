@@ -38,7 +38,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
                 Child = section = new KeyboardSettingsSubsection(new KeyboardRuleset()) { Width = 0.4f },
             });
             AddUntilStep("loaded", () => section.IsLoaded);
-            AddAssert("seven settings in osu!'s current settings style", () => section.ChildrenOfType<SettingsItemV2>().Count() == 7);
+            AddAssert("six settings in osu!'s current settings style", () => section.ChildrenOfType<SettingsItemV2>().Count() == 6);
             AddAssert("colours are left to the editor", () => !section.ChildrenOfType<FormColour>().Any());
             AddAssert("a preview of the keyboard", () => section.ChildrenOfType<KeyboardPreview>().Count() == 1);
             AddAssert("a button opens the key look editor and feedback leads to the project", () =>

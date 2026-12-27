@@ -21,7 +21,6 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
         private static readonly KeyboardRulesetSetting[] watched =
         {
             KeyboardRulesetSetting.Layout,
-            KeyboardRulesetSetting.KeyboardType,
             KeyboardRulesetSetting.HighlightHomeRow,
             KeyboardRulesetSetting.KeyGap,
             KeyboardRulesetSetting.KeyCornerRadius,
@@ -30,6 +29,9 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             KeyboardRulesetSetting.KeyBorderColour,
             KeyboardRulesetSetting.HomeRowFillColour,
             KeyboardRulesetSetting.HomeRowBorderColour,
+            KeyboardRulesetSetting.KeyBorderFade,
+            KeyboardRulesetSetting.UnusedKeyOpacity,
+            KeyboardRulesetSetting.KeyPressColour,
         };
 
         private readonly KeyboardRulesetConfigManager config;
@@ -55,12 +57,13 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                 switch (setting)
                 {
                     case KeyboardRulesetSetting.Layout: watch<KeyboardLayoutType>(setting); break;
-                    case KeyboardRulesetSetting.KeyboardType: watch<KeyboardType>(setting); break;
                     case KeyboardRulesetSetting.HighlightHomeRow: watch<bool>(setting); break;
 
                     case KeyboardRulesetSetting.KeyGap:
                     case KeyboardRulesetSetting.KeyCornerRadius:
                     case KeyboardRulesetSetting.KeyBorderThickness:
+                    case KeyboardRulesetSetting.KeyBorderFade:
+                    case KeyboardRulesetSetting.UnusedKeyOpacity:
                         watch<float>(setting);
                         break;
 
@@ -83,9 +86,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
 
         private void rebuild()
         {
-            var layout = KeyboardLayout.Create(
-                config.Get<KeyboardLayoutType>(KeyboardRulesetSetting.Layout),
-                config.Get<KeyboardType>(KeyboardRulesetSetting.KeyboardType));
+            var layout = KeyboardLayout.Create(config.Get<KeyboardLayoutType>(KeyboardRulesetSetting.Layout));
             bool highlightHomeRow = config.Get<bool>(KeyboardRulesetSetting.HighlightHomeRow);
 
             Style = KeyStyle.FromConfig(config);

@@ -81,9 +81,7 @@ namespace osu.Game.Rulesets.Keyboard.UI
         [BackgroundDependencyLoader]
         private void load(KeyboardRulesetConfigManager config)
         {
-            Layout = KeyboardLayout.Create(
-                config.Get<KeyboardLayoutType>(KeyboardRulesetSetting.Layout),
-                config.Get<KeyboardType>(KeyboardRulesetSetting.KeyboardType));
+            Layout = KeyboardLayout.Create(config.Get<KeyboardLayoutType>(KeyboardRulesetSetting.Layout));
 
             Style = KeyStyle.FromConfig(config);
 

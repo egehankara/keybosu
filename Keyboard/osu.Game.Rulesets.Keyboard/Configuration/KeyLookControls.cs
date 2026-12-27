@@ -26,6 +26,13 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             colour(config, KeyboardRulesetSetting.KeyBorderColour, KeyboardStrings.KeyBorderColour),
             colour(config, KeyboardRulesetSetting.HomeRowFillColour, KeyboardStrings.HomeRowFillColour, KeyboardStrings.HomeRowColourTooltip),
             colour(config, KeyboardRulesetSetting.HomeRowBorderColour, KeyboardStrings.HomeRowBorderColour, KeyboardStrings.HomeRowColourTooltip),
+            colour(config, KeyboardRulesetSetting.KeyPressColour, KeyboardStrings.KeyPressColour, KeyboardStrings.KeyPressColourTooltip),
+        };
+
+        public static Drawable[] Effects(KeyboardRulesetConfigManager config) => new Drawable[]
+        {
+            slider(config, KeyboardRulesetSetting.KeyBorderFade, KeyboardStrings.KeyBorderFade, KeyboardStrings.KeyBorderFadeTooltip),
+            slider(config, KeyboardRulesetSetting.UnusedKeyOpacity, KeyboardStrings.UnusedKeyOpacity, KeyboardStrings.UnusedKeyOpacityTooltip),
         };
 
         /// <summary>The key colours, offered in every colour picker's palette so matching colours are one click away.</summary>
@@ -35,6 +42,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             KeyboardRulesetSetting.KeyBorderColour,
             KeyboardRulesetSetting.HomeRowFillColour,
             KeyboardRulesetSetting.HomeRowBorderColour,
+            KeyboardRulesetSetting.KeyPressColour,
         };
 
         private static SettingsItemV2 slider(KeyboardRulesetConfigManager config, KeyboardRulesetSetting setting, LocalisableString caption, LocalisableString hint)

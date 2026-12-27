@@ -150,6 +150,8 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                                 Current = config.GetBindable<bool>(KeyboardRulesetSetting.HighlightHomeRow),
                             }),
                             group(KeyLookControls.Colours(config)),
+                            header(KeyboardStrings.SectionEffects),
+                            group(KeyLookControls.Effects(config)),
                         },
                     },
                 },

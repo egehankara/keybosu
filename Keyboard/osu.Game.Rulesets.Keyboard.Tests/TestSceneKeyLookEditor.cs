@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Egehan Kara. Licensed under the MIT Licence.
 // See the LICENCE file in the repository root for full licence text.
 
+using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using osu.Framework.Allocation;
@@ -11,7 +12,9 @@ using osu.Framework.Testing;
 using osu.Game.Graphics.UserInterfaceV2;
 using osu.Game.Rulesets.Keyboard.Configuration;
 using osu.Game.Rulesets.Keyboard.UI;
+using osu.Game.Skinning;
 using osu.Game.Tests.Visual;
+using osuTK.Graphics;
 
 namespace osu.Game.Rulesets.Keyboard.Tests
 {
@@ -45,8 +48,8 @@ namespace osu.Game.Rulesets.Keyboard.Tests
         [Test]
         public void TestControls()
         {
-            AddAssert("three sliders, four colours, home row toggle, no skin controls", () =>
-                editor.ChildrenOfType<FormSliderBar<float>>().Count() == 3 && editor.ChildrenOfType<FormColour>().Count() == 4
+            AddAssert("five sliders, four colours, home row toggle, no skin controls", () =>
+                editor.ChildrenOfType<FormSliderBar<float>>().Count() == 5 && editor.ChildrenOfType<FormColour>().Count() == 5
                 && editor.ChildrenOfType<FormCheckBox>().Count() == 1 && !editor.ChildrenOfType<KeySkinSettings>().Any()
                 && !editor.ChildrenOfType<RoundedButton>().Any());
             AddStep("pick a red key colour", () => fill.Current.Value = Colour4.Red);
@@ -58,6 +61,31 @@ namespace osu.Game.Rulesets.Keyboard.Tests
                 return picker?.PopoverAnchor.HasFlag(Anchor.x0) == true && fill.Expanded
                        && picker.ChildrenOfType<OsuColourPicker>().Single().ScreenSpaceDrawQuad.TopLeft.X >= fill.ScreenSpaceDrawQuad.TopRight.X;
             });
+            AddStep("half opacity", () => editor.ChildrenOfType<Popover>().Single().ChildrenOfType<FormSliderBar<float>>().Single().Current.Value = 50);
+            AddAssert("the colour is half see-through and still red", () => fill.Current.Value.R > 0.98f && fill.Current.Value.G < 0.02f && fill.Current.Value.B < 0.02f && System.Math.Abs(fill.Current.Value.A - 0.5f) < 0.01f);
+            AddAssert("the palette offers the skin's combo colours", () =>
+            {
+                var combo = skin.GetConfig<GlobalSkinColours, IReadOnlyList<Color4>>(GlobalSkinColours.ComboColours)?.Value;
+                return combo != null && combo.All(c => fill.Suggestions.Contains(((Colour4)c).Opacity(1)));
+            });
+        }
+
+        [Resolved]
+        private ISkinSource skin { get; set; } = null!;
+
+        [Test]
+        public void TestPressColourIsSavedAndUsed()
+        {
+            AddStep("green press colour, save as Green", () =>
+            {
+                config.SetValue(KeyboardRulesetSetting.KeyPressColour, "#00FF00");
+                new KeySkins(config).SaveCurrent("Green");
+            });
+            AddUntilStep("the preview uses it", () => editor.Preview.Style.Press.ToHex() == "#00FF00");
+            AddAssert("saved in the skin", () => new KeySkins(config).Get("Green")!.Press.ToHex() == "#00FF00");
+            AddStep("back to Default", () => new KeySkins(config).Apply(KeySkins.DEFAULT_NAME));
+            AddAssert("white again", () => KeyStyle.FromConfig(config).Press == Colour4.White);
+            AddStep("delete Green", () => new KeySkins(config).Delete("Green"));
         }
 
         [Test]
@@ -73,6 +101,32 @@ namespace osu.Game.Rulesets.Keyboard.Tests
                 var faces = editor.Preview.ChildrenOfType<KeyFace>().ToList();
                 return faces.Count > 0 && faces.All(f => f.WantedCornerRadius == 50 && f.DrawWidth > 0
                                                          && f.CornerRadius <= System.Math.Min(f.DrawWidth, f.DrawHeight) / 2 + 0.01f);
+            });
+        }
+
+        [Test]
+        public void TestEffectsAreSavedInSkins()
+        {
+            AddStep("solid edge, bright unused keys, save as Glow", () =>
+            {
+                config.SetValue(KeyboardRulesetSetting.KeyBorderFade, 0f);
+                config.SetValue(KeyboardRulesetSetting.UnusedKeyOpacity, 100f);
+                new KeySkins(config).SaveCurrent("Glow");
+            });
+            AddAssert("effects saved", () => new KeySkins(config).Get("Glow") is { BorderFade: 0, UnusedKeyOpacity: 100 });
+            AddStep("back to Default", () => new KeySkins(config).Apply(KeySkins.DEFAULT_NAME));
+            AddAssert("default effects back", () => KeyStyle.FromConfig(config) == KeyStyle.DEFAULT);
+            AddStep("delete Glow", () => new KeySkins(config).Delete("Glow"));
+        }
+
+        [Test]
+        public void TestSkinSavedBeforeEffectsReadsWithDefaultEffects()
+        {
+            AddAssert("missing effects become the default ones", () =>
+            {
+                var saved = System.Text.Json.JsonSerializer.Deserialize<KeySkins.SavedSkin>(
+                    "{\"Name\":\"Old\",\"Gap\":3,\"CornerRadius\":8,\"BorderThickness\":2,\"Fill\":\"#0000008C\",\"Border\":\"#FFFFFF40\",\"HomeRowFill\":\"#5A5650E6\",\"HomeRowBorder\":\"#FFFFFF40\"}");
+                return saved!.ToStyle() == KeyStyle.DEFAULT;
             });
         }
 

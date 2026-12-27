@@ -117,13 +117,16 @@ namespace osu.Game.Rulesets.Keyboard
         Right,
     }
 
-    /// <summary>The physical shape of the keyboard: picked in settings.</summary>
+    /// <summary>
+    /// The physical shape of the keyboard. Not a setting: it follows the layout (<see cref="KeyboardLayout.TypeFor"/>).
+    /// It only changes which extra, never-played keys are drawn dim.
+    /// </summary>
     public enum KeyboardType
     {
-        [LocalisableDescription(typeof(KeyboardStrings), nameof(KeyboardStrings.TypeAnsi))]
+        /// <summary>Flat Enter, as sold in the US and most of Asia.</summary>
         Ansi,
 
-        [LocalisableDescription(typeof(KeyboardStrings), nameof(KeyboardStrings.TypeIso))]
+        /// <summary>Tall Enter with an extra key left of Z, as sold in Europe and Latin America.</summary>
         Iso,
     }
 
@@ -335,6 +338,18 @@ namespace osu.Game.Rulesets.Keyboard
 
         private static readonly ConcurrentDictionary<(KeyboardLayoutType, KeyboardType), KeyboardLayout> cache
             = new ConcurrentDictionary<(KeyboardLayoutType, KeyboardType), KeyboardLayout>();
+
+        /// <summary>The keyboard shape most people typing on <paramref name="layoutType"/> own.</summary>
+        public static KeyboardType TypeFor(KeyboardLayoutType layoutType) => layoutType switch
+        {
+            KeyboardLayoutType.EnglishQwerty or KeyboardLayoutType.Dvorak or KeyboardLayoutType.Colemak
+                or KeyboardLayoutType.Korean or KeyboardLayoutType.Thai
+                or KeyboardLayoutType.Russian or KeyboardLayoutType.Ukrainian or KeyboardLayoutType.Belarusian => KeyboardType.Ansi,
+            _ => KeyboardType.Iso,
+        };
+
+        /// <summary>The layout on the keyboard shape that goes with it.</summary>
+        public static KeyboardLayout Create(KeyboardLayoutType layoutType) => Create(layoutType, TypeFor(layoutType));
 
         public static KeyboardLayout Create(KeyboardLayoutType layoutType, KeyboardType keyboardType)
             => cache.GetOrAdd((layoutType, keyboardType), k => build(k.Item1, k.Item2));

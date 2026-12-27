@@ -14,7 +14,6 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
     public enum KeyboardRulesetSetting
     {
         Layout,
-        KeyboardType,
         HighlightHomeRow,
         Centring,
         ShowJudgements,
@@ -28,6 +27,9 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
         HomeRowBorderColour,
         KeySkins,
         SelectedKeySkin,
+        KeyBorderFade,
+        UnusedKeyOpacity,
+        KeyPressColour,
     }
 
     /// <summary>Which point of the keyboard sits exactly in the middle of the screen.</summary>
@@ -59,7 +61,6 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             base.InitialiseDefaults();
 
             SetDefault(KeyboardRulesetSetting.Layout, KeyboardLayoutType.EnglishQwerty);
-            SetDefault(KeyboardRulesetSetting.KeyboardType, KeyboardType.Ansi);
             SetDefault(KeyboardRulesetSetting.HighlightHomeRow, true);
             SetDefault(KeyboardRulesetSetting.Centring, KeyboardCentring.WholeKeyboard);
             SetDefault(KeyboardRulesetSetting.ShowJudgements, true);
@@ -73,6 +74,9 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             SetDefault(KeyboardRulesetSetting.KeyBorderColour, style.Border.ToHex());
             SetDefault(KeyboardRulesetSetting.HomeRowFillColour, style.HomeRowFill.ToHex());
             SetDefault(KeyboardRulesetSetting.HomeRowBorderColour, style.HomeRowBorder.ToHex());
+            SetDefault(KeyboardRulesetSetting.KeyBorderFade, style.BorderFade, 0f, 100f, 1f);
+            SetDefault(KeyboardRulesetSetting.UnusedKeyOpacity, style.UnusedKeyOpacity, 0f, 100f, 1f);
+            SetDefault(KeyboardRulesetSetting.KeyPressColour, style.Press.ToHex());
             SetDefault(KeyboardRulesetSetting.KeySkins, string.Empty);
             SetDefault(KeyboardRulesetSetting.SelectedKeySkin, "Default");
         }

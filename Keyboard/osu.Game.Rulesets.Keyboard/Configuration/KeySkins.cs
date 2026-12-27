@@ -110,6 +110,9 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             config.SetValue(KeyboardRulesetSetting.KeyBorderColour, style.Border.ToHex());
             config.SetValue(KeyboardRulesetSetting.HomeRowFillColour, style.HomeRowFill.ToHex());
             config.SetValue(KeyboardRulesetSetting.HomeRowBorderColour, style.HomeRowBorder.ToHex());
+            config.SetValue(KeyboardRulesetSetting.KeyBorderFade, style.BorderFade);
+            config.SetValue(KeyboardRulesetSetting.UnusedKeyOpacity, style.UnusedKeyOpacity);
+            config.SetValue(KeyboardRulesetSetting.KeyPressColour, style.Press.ToHex());
         }
 
         private static bool isDefault(string name) => sameName(name.Trim(), DEFAULT_NAME);
@@ -138,18 +141,24 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
 
         private void store(List<SavedSkin> skins) => config.SetValue(KeyboardRulesetSetting.KeySkins, JsonSerializer.Serialize(skins));
 
-        /// <summary>One saved skin as it is written in the settings file. Colours are #RRGGBBAA text.</summary>
+        /// <summary>
+        /// One saved skin as it is written in the settings file. Colours are #RRGGBBAA text.
+        /// Effects saved before they existed read back as the default look.
+        /// </summary>
         public record SavedSkin(string Name, float Gap, float CornerRadius, float BorderThickness,
-                                string Fill, string Border, string HomeRowFill, string HomeRowBorder)
+                                string Fill, string Border, string HomeRowFill, string HomeRowBorder,
+                                float BorderFade = 68, float UnusedKeyOpacity = 35, string? Press = null)
         {
             public static SavedSkin From(string name, KeyStyle style) => new SavedSkin(name, style.Gap, style.CornerRadius, style.BorderThickness,
-                style.Fill.ToHex(), style.Border.ToHex(), style.HomeRowFill.ToHex(), style.HomeRowBorder.ToHex());
+                style.Fill.ToHex(), style.Border.ToHex(), style.HomeRowFill.ToHex(), style.HomeRowBorder.ToHex(),
+                style.BorderFade, style.UnusedKeyOpacity, style.Press.ToHex());
 
             public KeyStyle ToStyle()
             {
                 var d = KeyStyle.DEFAULT;
                 return new KeyStyle(Gap, CornerRadius, BorderThickness,
-                    colour(Fill, d.Fill), colour(Border, d.Border), colour(HomeRowFill, d.HomeRowFill), colour(HomeRowBorder, d.HomeRowBorder));
+                    colour(Fill, d.Fill), colour(Border, d.Border), colour(HomeRowFill, d.HomeRowFill), colour(HomeRowBorder, d.HomeRowBorder),
+                    BorderFade, colour(Press, d.Press), UnusedKeyOpacity);
             }
 
             private static Colour4 colour(string? hex, Colour4 fallback) => Colour4.TryParseHex(hex ?? string.Empty, out var c) ? c : fallback;

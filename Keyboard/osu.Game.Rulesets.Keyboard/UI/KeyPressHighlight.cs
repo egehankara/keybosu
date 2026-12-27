@@ -34,12 +34,12 @@ namespace osu.Game.Rulesets.Keyboard.UI
                 RelativeSizeAxes = Axes.Both,
                 WantedCornerRadius = style.CornerRadius,
                 BorderThickness = 3,
-                BorderColour = Colour4.White,
+                BorderColour = style.Press,
                 Alpha = 0,
                 Child = new Box
                 {
                     RelativeSizeAxes = Axes.Both,
-                    Colour = Colour4.White.Opacity(0.18f),
+                    Colour = style.Press.MultiplyAlpha(0.18f),
                 }
             };
         }

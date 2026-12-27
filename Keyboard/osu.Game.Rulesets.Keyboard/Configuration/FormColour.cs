@@ -16,6 +16,9 @@ using osu.Framework.Localisation;
 using osu.Game.Graphics;
 using osu.Game.Graphics.Sprites;
 using osu.Game.Graphics.UserInterfaceV2;
+using osu.Game.Rulesets.Keyboard.Localisation;
+using osu.Game.Skinning;
+using osuTK.Graphics;
 using osuTK;
 
 namespace osu.Game.Rulesets.Keyboard.Configuration
@@ -24,7 +27,8 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
     /// One colour setting in osu!'s current settings style: a caption with a swatch of the colour on the right.
     /// Clicking it opens osu!'s colour picker (hue, saturation, hex and a palette) in a popover to the right of the settings,
     /// so the rows below don't move. Clicking outside closes it.
-    /// The picker has no opacity control, so the colour keeps the opacity it already had.
+    /// Below the picker an opacity slider sets how see-through the colour is.
+    /// The palette also offers the current osu! skin's combo colours.
     /// </summary>
     public partial class FormColour : CompositeDrawable, IFormControl, IHasCurrentValue<Colour4>, IHasPopover
     {
@@ -73,8 +77,19 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
         }
 
         [BackgroundDependencyLoader]
-        private void load()
+        private void load(ISkinSource? skin)
         {
+            var combo = skin?.GetConfig<GlobalSkinColours, IReadOnlyList<Color4>>(GlobalSkinColours.ComboColours)?.Value;
+            if (combo != null)
+            {
+                foreach (var c in combo)
+                {
+                    var colour = ((Colour4)c).Opacity(1);
+                    if (!Suggestions.Contains(colour))
+                        Suggestions.Add(colour);
+                }
+            }
+
             InternalChildren = new Drawable[]
             {
                 background = new FormControlBackground(),
@@ -109,7 +124,8 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                                         {
                                             Anchor = Anchor.CentreRight,
                                             Origin = Anchor.CentreRight,
-                                            Font = OsuFont.Style.Body,
+                                            // Fixed-width digits, so every colour's code is equally wide and the rows line up.
+                                            Font = OsuFont.Style.Body.With(fixedWidth: true),
                                         },
                                         new Container
                                         {
@@ -177,6 +193,8 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
 
         private partial class ColourPopover : OsuPopover
         {
+            public FormSliderBar<float> OpacitySlider { get; }
+
             public ColourPopover(FormColour owner)
                 : base(false)
             {
@@ -184,12 +202,34 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                 AllowableAnchors = new[] { Anchor.CentreRight, Anchor.TopRight, Anchor.BottomRight };
 
                 OsuColourPicker picker;
-                Child = picker = new OsuColourPicker { Current = { Value = owner.Current.Value.Opacity(1) } };
+                var opacity = new BindableFloat(MathF.Round(owner.Current.Value.A * 100)) { MinValue = 0, MaxValue = 100, Precision = 1 };
+                Child = new FillFlowContainer
+                {
+                    AutoSizeAxes = Axes.Both,
+                    Direction = FillDirection.Vertical,
+                    Spacing = new Vector2(0, 8),
+                    Children = new Drawable[]
+                    {
+                        picker = new OsuColourPicker { Current = { Value = owner.Current.Value.Opacity(1) } },
+                        OpacitySlider = new FormSliderBar<float>
+                        {
+                            Width = 300,
+                            Caption = KeyboardStrings.ColourOpacity,
+                            Current = opacity,
+                        },
+                    },
+                };
+                opacity.BindValueChanged(e =>
+                {
+                    var withOpacity = owner.Current.Value.Opacity(e.NewValue / 100);
+                    if (!owner.Current.Disabled && owner.Current.Value != withOpacity)
+                        owner.Current.Value = withOpacity;
+                });
                 picker.Suggestions.BindTo(owner.Suggestions);
 
                 picker.Current.BindValueChanged(e =>
                 {
-                    // The picker only knows opaque colours: keep the opacity this setting already has.
+                    // The picker only knows opaque colours: the opacity comes from the slider.
                     var withOpacity = e.NewValue.Opacity(owner.Current.Value.A);
                     if (!owner.Current.Disabled && owner.Current.Value != withOpacity)
                         owner.Current.Value = withOpacity;
