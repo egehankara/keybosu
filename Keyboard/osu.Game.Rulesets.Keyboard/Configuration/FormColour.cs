@@ -104,12 +104,19 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                             Height = swatch_size,
                             Children = new Drawable[]
                             {
-                                new FormFieldCaption
+                                new Container
                                 {
                                     Anchor = Anchor.CentreLeft,
                                     Origin = Anchor.CentreLeft,
-                                    Caption = Caption,
-                                    TooltipText = HintText,
+                                    RelativeSizeAxes = Axes.X,
+                                    AutoSizeAxes = Axes.Y,
+                                    // Long captions wrap before the swatch and the colour's code.
+                                    Padding = new MarginPadding { Right = 125 },
+                                    Child = new FormFieldCaption
+                                    {
+                                        Caption = Caption,
+                                        TooltipText = HintText,
+                                    },
                                 },
                                 new FillFlowContainer
                                 {

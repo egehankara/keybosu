@@ -343,55 +343,6 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             Assert.That(texts.ContainsKey("C"), Is.False, "an empty value must fall back to English");
         }
 
-        private static readonly string[] key_look_texts =
-        {
-            nameof(KeyboardStrings.KeyGap), nameof(KeyboardStrings.KeyGapTooltip),
-            nameof(KeyboardStrings.KeyCornerRadius), nameof(KeyboardStrings.KeyCornerRadiusTooltip),
-            nameof(KeyboardStrings.KeyBorderThickness), nameof(KeyboardStrings.KeyBorderThicknessTooltip),
-            nameof(KeyboardStrings.KeyFillColour), nameof(KeyboardStrings.KeyBorderColour),
-            nameof(KeyboardStrings.HomeRowFillColour), nameof(KeyboardStrings.HomeRowBorderColour),
-            nameof(KeyboardStrings.HomeRowColourTooltip),
-            nameof(KeyboardStrings.KeySkin), nameof(KeyboardStrings.KeySkinTooltip),
-            nameof(KeyboardStrings.KeySkinNamePlaceholder),
-            nameof(KeyboardStrings.SaveKeySkin), nameof(KeyboardStrings.DeleteKeySkin),
-            nameof(KeyboardStrings.DefaultKeySkin),
-            nameof(KeyboardStrings.SectionKeyboard), nameof(KeyboardStrings.SectionKeyLook),
-            nameof(KeyboardStrings.SectionGameplay), nameof(KeyboardStrings.SectionSupport),
-            nameof(KeyboardStrings.KeyLookEditor),
-            nameof(KeyboardStrings.KeyPressColour), nameof(KeyboardStrings.KeyPressColourTooltip), nameof(KeyboardStrings.ColourOpacity),
-            nameof(KeyboardStrings.OpenKeyLookEditor),
-            nameof(KeyboardStrings.OpenKeyLookEditorTooltip),
-            nameof(KeyboardStrings.RenameKeySkin),
-            nameof(KeyboardStrings.SectionShape),
-            nameof(KeyboardStrings.SectionColours),
-            nameof(KeyboardStrings.SectionEffects),
-            nameof(KeyboardStrings.KeySkinTypewriter),
-            nameof(KeyboardStrings.KeySkinBeige),
-            nameof(KeyboardStrings.KeySkinOutline),
-            nameof(KeyboardStrings.KeySkinCopyName),
-            nameof(KeyboardStrings.KeyLetterColour),
-            nameof(KeyboardStrings.ScopeAllKeys),
-            nameof(KeyboardStrings.ScopeHomeRow),
-            nameof(KeyboardStrings.ScopeThisKey),
-            nameof(KeyboardStrings.DuplicateKeySkin),
-            nameof(KeyboardStrings.UndoKeyLook),
-            nameof(KeyboardStrings.RedoKeyLook),
-            nameof(KeyboardStrings.ImportKeySkin),
-            nameof(KeyboardStrings.ImportKeySkinTooltip),
-            nameof(KeyboardStrings.ShareKeySkin),
-            nameof(KeyboardStrings.ShareKeySkinTooltip),
-            nameof(KeyboardStrings.SelectKeyHint),
-            nameof(KeyboardStrings.DeselectKeyHint),
-            nameof(KeyboardStrings.UnusedKeyHint),
-            nameof(KeyboardStrings.KeySkinCopied),
-            nameof(KeyboardStrings.KeySkinDeleted),
-            nameof(KeyboardStrings.KeySkinCodeCopied),
-            nameof(KeyboardStrings.KeySkinCodeInvalid),
-            nameof(KeyboardStrings.KeySkinAdded),
-            nameof(KeyboardStrings.KeyBorderFade), nameof(KeyboardStrings.KeyBorderFadeTooltip),
-            nameof(KeyboardStrings.UnusedKeyOpacity), nameof(KeyboardStrings.UnusedKeyOpacityTooltip),
-        };
-
         [Test]
         public void TestEveryLanguageTranslatesEveryText()
         {
@@ -403,10 +354,6 @@ namespace osu.Game.Rulesets.Keyboard.Tests
                 foreach (string key in keys)
                 {
                     var text = KeyboardStrings.RawTranslation(language, key);
-
-                    // The key look texts are not on Crowdin yet: only English and Turkish have them, the rest fall back to English.
-                    if (text == null && key_look_texts.Contains(key) && language != "tr")
-                        continue;
 
                     Assert.That(text, Is.Not.Null.And.Not.Empty, $"[{language}] is missing {key}");
 
