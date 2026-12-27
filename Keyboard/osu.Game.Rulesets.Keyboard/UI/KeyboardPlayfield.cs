@@ -145,7 +145,7 @@ namespace osu.Game.Rulesets.Keyboard.UI
                                 new Container
                                 {
                                     RelativeSizeAxes = Axes.Both,
-                                    Children = Layout.Decorations.Select(d => (Drawable)new KeyLabel(d, Layout))
+                                    Children = Layout.Decorations.Select(d => (Drawable)new KeyLabel(d, Layout, Style))
                                                      .Concat(Layout.Keys.Select(k => createLabel(k, highlightHomeRow)))
                                                      .ToArray(),
                                 },
@@ -175,7 +175,7 @@ namespace osu.Game.Rulesets.Keyboard.UI
 
         private KeyLabel createLabel(KeyDefinition key, bool highlightHomeRow)
         {
-            var label = new KeyLabel(key, Layout, highlightHomeRow, IsInUse(key));
+            var label = new KeyLabel(key, Layout, highlightHomeRow, IsInUse(key), Style);
 
             if (key.Action == KeyboardAction.Space)
                 spaceLabel = label;

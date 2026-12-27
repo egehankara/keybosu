@@ -47,7 +47,7 @@ namespace osu.Game.Rulesets.Keyboard.UI
         public bool OnPressed(KeyBindingPressEvent<KeyboardAction> e)
         {
             if (e.Action == action)
-                highlight.FadeTo(1, 40);
+                SetHeld(true);
 
             return false;
         }
@@ -55,7 +55,9 @@ namespace osu.Game.Rulesets.Keyboard.UI
         public void OnReleased(KeyBindingReleaseEvent<KeyboardAction> e)
         {
             if (e.Action == action)
-                highlight.FadeOut(200);
+                SetHeld(false);
         }
+
+        public void SetHeld(bool held) => highlight.FadeTo(held ? 1 : 0, held ? 40 : 200);
     }
 }

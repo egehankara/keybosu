@@ -352,7 +352,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             nameof(KeyboardStrings.HomeRowFillColour), nameof(KeyboardStrings.HomeRowBorderColour),
             nameof(KeyboardStrings.HomeRowColourTooltip),
             nameof(KeyboardStrings.KeySkin), nameof(KeyboardStrings.KeySkinTooltip),
-            nameof(KeyboardStrings.NewKeySkin), nameof(KeyboardStrings.KeySkinNamePlaceholder),
+            nameof(KeyboardStrings.KeySkinNamePlaceholder),
             nameof(KeyboardStrings.SaveKeySkin), nameof(KeyboardStrings.DeleteKeySkin),
             nameof(KeyboardStrings.DefaultKeySkin),
             nameof(KeyboardStrings.SectionKeyboard), nameof(KeyboardStrings.SectionKeyLook),
@@ -365,6 +365,29 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             nameof(KeyboardStrings.SectionShape),
             nameof(KeyboardStrings.SectionColours),
             nameof(KeyboardStrings.SectionEffects),
+            nameof(KeyboardStrings.KeySkinTypewriter),
+            nameof(KeyboardStrings.KeySkinBeige),
+            nameof(KeyboardStrings.KeySkinOutline),
+            nameof(KeyboardStrings.KeySkinCopyName),
+            nameof(KeyboardStrings.KeyLetterColour),
+            nameof(KeyboardStrings.ScopeAllKeys),
+            nameof(KeyboardStrings.ScopeHomeRow),
+            nameof(KeyboardStrings.ScopeThisKey),
+            nameof(KeyboardStrings.DuplicateKeySkin),
+            nameof(KeyboardStrings.UndoKeyLook),
+            nameof(KeyboardStrings.RedoKeyLook),
+            nameof(KeyboardStrings.ImportKeySkin),
+            nameof(KeyboardStrings.ImportKeySkinTooltip),
+            nameof(KeyboardStrings.ShareKeySkin),
+            nameof(KeyboardStrings.ShareKeySkinTooltip),
+            nameof(KeyboardStrings.SelectKeyHint),
+            nameof(KeyboardStrings.DeselectKeyHint),
+            nameof(KeyboardStrings.UnusedKeyHint),
+            nameof(KeyboardStrings.KeySkinCopied),
+            nameof(KeyboardStrings.KeySkinDeleted),
+            nameof(KeyboardStrings.KeySkinCodeCopied),
+            nameof(KeyboardStrings.KeySkinCodeInvalid),
+            nameof(KeyboardStrings.KeySkinAdded),
             nameof(KeyboardStrings.KeyBorderFade), nameof(KeyboardStrings.KeyBorderFadeTooltip),
             nameof(KeyboardStrings.UnusedKeyOpacity), nameof(KeyboardStrings.UnusedKeyOpacityTooltip),
         };
@@ -373,7 +396,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
         public void TestEveryLanguageTranslatesEveryText()
         {
             var keys = KeyboardStrings.AllKeys.ToList();
-            Assert.That(keys, Has.Count.EqualTo(70));
+            Assert.That(keys, Has.Count.EqualTo(92));
 
             foreach (string language in KeyboardStrings.Languages)
             {

@@ -30,6 +30,8 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
         KeyBorderFade,
         UnusedKeyOpacity,
         KeyPressColour,
+        KeyLetterColour,
+        KeyColours,
         CheckForUpdates,
     }
 
@@ -79,6 +81,8 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             SetDefault(KeyboardRulesetSetting.KeyBorderFade, style.BorderFade, 0f, 100f, 1f);
             SetDefault(KeyboardRulesetSetting.UnusedKeyOpacity, style.UnusedKeyOpacity, 0f, 100f, 1f);
             SetDefault(KeyboardRulesetSetting.KeyPressColour, style.Press.ToHex());
+            SetDefault(KeyboardRulesetSetting.KeyLetterColour, style.Letter.ToHex());
+            SetDefault(KeyboardRulesetSetting.KeyColours, string.Empty);
             SetDefault(KeyboardRulesetSetting.KeySkins, string.Empty);
             SetDefault(KeyboardRulesetSetting.SelectedKeySkin, "Default");
         }

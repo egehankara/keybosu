@@ -66,7 +66,7 @@ namespace osu.Game.Rulesets.Keyboard.UI
             Position = new Vector2(x / layout.Width, y / layout.Height);
             Padding = new MarginPadding(style.CellPadding);
 
-            var edge = homeRow ? style.HomeRowBorder : style.Border;
+            var edge = style.BorderOf(action, homeRow);
 
             var face = new KeyFace
             {
@@ -79,7 +79,7 @@ namespace osu.Game.Rulesets.Keyboard.UI
                 Child = new Box
                 {
                     RelativeSizeAxes = Axes.Both,
-                    Colour = homeRow ? style.HomeRowFill : style.Fill,
+                    Colour = style.FillOf(action, homeRow),
                 },
             };
 

@@ -63,7 +63,11 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                 }),
                 header(KeyboardStrings.SectionKeyLook),
                 new KeyboardPreview(config),
-                new KeySkinSettings(config),
+                new SettingsItemV2(new KeySkinFormDropdown(config)
+                {
+                    Caption = KeyboardStrings.KeySkin,
+                    HintText = KeyboardStrings.KeySkinTooltip,
+                }),
                 new SettingsButtonV2
                 {
                     Text = KeyboardStrings.OpenKeyLookEditor,

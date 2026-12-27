@@ -47,7 +47,6 @@ namespace osu.Game.Rulesets.Keyboard.Localisation
 
         public static LocalisableString RenameKeySkin => get(nameof(RenameKeySkin));
 
-        public static LocalisableString NewKeySkin => get(nameof(NewKeySkin));
         public static LocalisableString DeleteKeySkin => get(nameof(DeleteKeySkin));
         public static LocalisableString DefaultKeySkin => get(nameof(DefaultKeySkin));
         public static LocalisableString SectionKeyboard => get(nameof(SectionKeyboard));
@@ -80,6 +79,32 @@ namespace osu.Game.Rulesets.Keyboard.Localisation
         public static LocalisableString GiveFeedbackTooltip => get(nameof(GiveFeedbackTooltip));
         public static LocalisableString StarNote => get(nameof(StarNote));
         public static LocalisableString OpenGitHub => get(nameof(OpenGitHub));
+
+
+        // The key look editor
+        public static LocalisableString KeySkinTypewriter => get(nameof(KeySkinTypewriter));
+        public static LocalisableString KeySkinBeige => get(nameof(KeySkinBeige));
+        public static LocalisableString KeySkinOutline => get(nameof(KeySkinOutline));
+        public static LocalisableString KeySkinCopyName(string name) => new LocalisableString(new KeyboardLocalisedString(nameof(KeySkinCopyName)) { Argument = name });
+        public static LocalisableString KeyLetterColour => get(nameof(KeyLetterColour));
+        public static LocalisableString ScopeAllKeys => get(nameof(ScopeAllKeys));
+        public static LocalisableString ScopeHomeRow => get(nameof(ScopeHomeRow));
+        public static LocalisableString ScopeThisKey => get(nameof(ScopeThisKey));
+        public static LocalisableString DuplicateKeySkin => get(nameof(DuplicateKeySkin));
+        public static LocalisableString UndoKeyLook => get(nameof(UndoKeyLook));
+        public static LocalisableString RedoKeyLook => get(nameof(RedoKeyLook));
+        public static LocalisableString ImportKeySkin => get(nameof(ImportKeySkin));
+        public static LocalisableString ImportKeySkinTooltip => get(nameof(ImportKeySkinTooltip));
+        public static LocalisableString ShareKeySkin => get(nameof(ShareKeySkin));
+        public static LocalisableString ShareKeySkinTooltip => get(nameof(ShareKeySkinTooltip));
+        public static LocalisableString SelectKeyHint => get(nameof(SelectKeyHint));
+        public static LocalisableString DeselectKeyHint => get(nameof(DeselectKeyHint));
+        public static LocalisableString UnusedKeyHint => get(nameof(UnusedKeyHint));
+        public static LocalisableString KeySkinCopied(string name) => new LocalisableString(new KeyboardLocalisedString(nameof(KeySkinCopied)) { Argument = name });
+        public static LocalisableString KeySkinDeleted(string name) => new LocalisableString(new KeyboardLocalisedString(nameof(KeySkinDeleted)) { Argument = name });
+        public static LocalisableString KeySkinCodeCopied => get(nameof(KeySkinCodeCopied));
+        public static LocalisableString KeySkinCodeInvalid => get(nameof(KeySkinCodeInvalid));
+        public static LocalisableString KeySkinAdded(string name) => new LocalisableString(new KeyboardLocalisedString(nameof(KeySkinAdded)) { Argument = name });
 
         /// <summary>The notification that a newer version is out.</summary>
         public static LocalisableString NewVersion(string version) => new LocalisableString(new KeyboardLocalisedString(nameof(NewVersion)) { Argument = version });

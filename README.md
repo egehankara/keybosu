@@ -80,9 +80,13 @@ Under *Settings → Ruleset → keybosu!*. They apply the next time a map starts
 | **Keyboard layout** | What is printed on the keys: 29 layouts, from English QWERTY to Turkish F, AZERTY, Dvorak and more. |
 | **Screen centre** | Which part of the keyboard sits in the middle of the screen: the whole keyboard, the Space bar, or the point between your index fingers. |
 | **Highlight home row keys** | Gives the eight keys your fingers rest on a lighter colour. |
+| **Key look** | The skin of the keys: five built-in ones and your own. |
 | **Show judgements** | Great / Ok / Meh / Miss under the key you pressed. |
 | **Show follow points** | The points that lead from each note to the next. |
 | **Check for new versions** | Each time osu! starts, asks GitHub whether a newer keybosu! is out. On by default. |
+
+**Open key look editor** shows a big, live keyboard. Click a key to change the colours of all keys, the home row or only
+that key. Changes save themselves, every step can be undone, and a skin can be shared as a code.
 
 The buttons under **Support** report a bug or send an idea, with your versions already filled in.
 

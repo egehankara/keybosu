@@ -25,7 +25,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
 {
     /// <summary>
     /// One colour setting in osu!'s current settings style: a caption with a swatch of the colour on the right.
-    /// Clicking it opens osu!'s colour picker (hue, saturation, hex and a palette) in a popover to the right of the settings,
+    /// Clicking it opens osu!'s colour picker (hue, saturation, hex and a palette) in a popover to the left of the row,
     /// so the rows below don't move. Clicking outside closes it.
     /// Below the picker an opacity slider sets how see-through the colour is.
     /// The palette also offers the current osu! skin's combo colours.
@@ -84,7 +84,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             {
                 foreach (var c in combo)
                 {
-                    var colour = ((Colour4)c).Opacity(1);
+                    var colour = ((Colour4)c).Opacity(1f);
                     if (!Suggestions.Contains(colour))
                         Suggestions.Add(colour);
                 }
@@ -198,8 +198,8 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             public ColourPopover(FormColour owner)
                 : base(false)
             {
-                // To the right of the row: the settings panel sits on the left of the screen, so there is room there.
-                AllowableAnchors = new[] { Anchor.CentreRight, Anchor.TopRight, Anchor.BottomRight };
+                // To the left of the row: the editor's panel sits on the right of the screen, so there is room there.
+                AllowableAnchors = new[] { Anchor.CentreLeft, Anchor.TopLeft, Anchor.BottomLeft };
 
                 OsuColourPicker picker;
                 var opacity = new BindableFloat(MathF.Round(owner.Current.Value.A * 100)) { MinValue = 0, MaxValue = 100, Precision = 1 };
@@ -210,12 +210,17 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                     Spacing = new Vector2(0, 8),
                     Children = new Drawable[]
                     {
-                        picker = new OsuColourPicker { Current = { Value = owner.Current.Value.Opacity(1) } },
-                        OpacitySlider = new FormSliderBar<float>
+                        picker = new OsuColourPicker { Current = { Value = owner.Current.Value.Opacity(1f) } },
+                        // The slider is as wide as what holds it.
+                        new Container
                         {
                             Width = 300,
-                            Caption = KeyboardStrings.ColourOpacity,
-                            Current = opacity,
+                            AutoSizeAxes = Axes.Y,
+                            Child = OpacitySlider = new FormSliderBar<float>
+                            {
+                                Caption = KeyboardStrings.ColourOpacity,
+                                Current = opacity,
+                            },
                         },
                     },
                 };

@@ -28,7 +28,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
 
         private KeyboardSettingsSubsection section = null!;
 
-        private KeySkinSettings skins => section.ChildrenOfType<KeySkinSettings>().Single();
+        private KeySkinFormDropdown skins => section.ChildrenOfType<KeySkinFormDropdown>().Single();
 
         [Test]
         public void TestSettingsUseTheCurrentDesign()
@@ -46,23 +46,11 @@ namespace osu.Game.Rulesets.Keyboard.Tests
                 section.ChildrenOfType<SettingsButtonV2>().Count(b => b.GetType() == typeof(SettingsButtonV2)) == 3);
             AddAssert("the version is at the bottom", () => section.ChildrenOfType<OsuSpriteText>().Any(t => t.Text.ToString() == $"keybosu! v{KeyboardRuleset.VERSION}"));
             AddAssert("a link to the project", () => section.ChildrenOfType<LinkFlowContainer>().Count() == 1);
-            AddAssert("skins like osu!: list, then rename, new and delete", () =>
-            {
-                var skins = section.ChildrenOfType<KeySkinSettings>().Single();
-                return skins.Dropdown.IsLoaded && skins.NewButton.Enabled.Value
-                       && skins.RenameButton.Width == 1 / 3f && skins.DeleteButton.Width == 1 / 3f;
-            });
-            AddStep("make a skin called Red", () => skins.Create("Red"));
-            AddAssert("Red is chosen and can be renamed or deleted", () =>
-                skins.Dropdown.Current.Value == "Red" && skins.RenameButton.Enabled.Value && skins.DeleteButton.Enabled.Value);
-            AddStep("rename it to Kırmızı", () => skins.Rename("Kırmızı"));
-            AddAssert("only the new name is listed", () => skins.Dropdown.Items.SequenceEqual(new[] { KeySkins.DEFAULT_NAME, "Kırmızı" }) && skins.Dropdown.Current.Value == "Kırmızı");
-            AddStep("go back to default like in osu!", () => skins.Dropdown.Current.SetDefault());
-            AddUntilStep("Default is chosen again", () =>
-                skins.Dropdown.Current.Value == KeySkins.DEFAULT_NAME);
-            AddStep("choose Kırmızı again", () => skins.Dropdown.Current.Value = "Kırmızı");
-            AddStep("delete it", () => skins.Delete());
-            AddAssert("only Default is left", () => skins.Dropdown.Items.SequenceEqual(new[] { KeySkins.DEFAULT_NAME }) && !skins.DeleteButton.Enabled.Value);
+            AddAssert("the skins are listed, Default first", () => skins.Items.First() == KeySkins.DEFAULT_NAME && skins.Items.Contains("*Sakura"));
+            AddStep("choose Sakura", () => skins.Current.Value = "*Sakura");
+            AddUntilStep("its look is used", () => section.ChildrenOfType<KeyboardPreview>().Single().Style.CornerRadius == 22);
+            AddStep("go back to default like in osu!", () => skins.Current.SetDefault());
+            AddAssert("Default is chosen again", () => skins.Current.Value == KeySkins.DEFAULT_NAME);
             AddAssert("layouts are listed most used first", () =>
                 section.ChildrenOfType<FormEnumDropdown<KeyboardLayoutType>>().Single().Items.SequenceEqual(KeyboardLayout.BY_POPULARITY));
             AddAssert("settings are grouped under four titles", () => section.ChildrenOfType<OsuSpriteText>().Count(t => t.Font.Size == 18) == 4);

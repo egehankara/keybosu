@@ -27,19 +27,19 @@ namespace osu.Game.Rulesets.Keyboard.UI
         private readonly SpriteText label;
         private float lastUnit;
 
-        public KeyLabel(KeyDefinition key, KeyboardLayout layout, bool highlightHomeRow = false, bool inUse = true)
+        public KeyLabel(KeyDefinition key, KeyboardLayout layout, bool highlightHomeRow = false, bool inUse = true, KeyStyle? style = null)
             : this(key.DisplayLabel, key.X, key.Y, key.Width, 1, layout, !key.Playable || !inUse, key.Action,
-                highlightHomeRow && KeyboardLayout.HOME_ROW.Contains(key.Action))
+                highlightHomeRow && KeyboardLayout.HOME_ROW.Contains(key.Action), style)
         {
         }
 
-        public KeyLabel(DecorativeKey key, KeyboardLayout layout)
-            : this(key.DisplayLabel, key.X, key.Y, key.Width, key.Height, layout, true, null, false)
+        public KeyLabel(DecorativeKey key, KeyboardLayout layout, KeyStyle? style = null)
+            : this(key.DisplayLabel, key.X, key.Y, key.Width, key.Height, layout, true, null, false, style)
         {
         }
 
         private KeyLabel(LocalisableString text, float x, float y, float width, float height, KeyboardLayout layout, bool dim,
-                         KeyboardAction? action, bool homeRow)
+                         KeyboardAction? action, bool homeRow, KeyStyle? style)
         {
             Action = action;
 
@@ -57,7 +57,7 @@ namespace osu.Game.Rulesets.Keyboard.UI
                 Anchor = Anchor.Centre,
                 Origin = Anchor.Centre,
                 Text = text,
-                Colour = Colour4.White.Opacity(homeRow ? 1f : 0.8f),
+                Colour = (style ?? KeyStyle.DEFAULT).LetterOf(action, homeRow),
                 Shadow = true,
                 ShadowColour = Colour4.Black.Opacity(0.5f),
             };

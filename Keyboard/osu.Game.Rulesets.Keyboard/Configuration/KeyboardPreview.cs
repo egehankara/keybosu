@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Egehan Kara. Licensed under the MIT Licence.
 // See the LICENCE file in the repository root for full licence text.
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using osu.Framework.Allocation;
@@ -32,10 +33,26 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
             KeyboardRulesetSetting.KeyBorderFade,
             KeyboardRulesetSetting.UnusedKeyOpacity,
             KeyboardRulesetSetting.KeyPressColour,
+            KeyboardRulesetSetting.KeyLetterColour,
+            KeyboardRulesetSetting.KeyColours,
         };
 
         private readonly KeyboardRulesetConfigManager config;
         private readonly Container space;
+        private readonly Container faces = new Container { RelativeSizeAxes = Axes.Both };
+        private readonly Container labels = new Container { RelativeSizeAxes = Axes.Both };
+
+        /// <summary>Between the keys and their letters, where notes are. In key space, like everything here.</summary>
+        protected Container NoteLayer { get; } = new Container { RelativeSizeAxes = Axes.Both };
+
+        /// <summary>Above the letters.</summary>
+        protected Container TopLayer { get; } = new Container { RelativeSizeAxes = Axes.Both };
+
+        /// <summary>The keyboard drawn.</summary>
+        public KeyboardLayout Layout { get; private set; } = KeyboardLayout.Default;
+
+        /// <summary>One or more of the look settings changed, and the preview shows it.</summary>
+        public event Action? Changed;
 
         /// <summary>The look the preview is drawn with right now. For tests.</summary>
         public KeyStyle Style { get; private set; } = KeyStyle.DEFAULT;
@@ -46,7 +63,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
 
             RelativeSizeAxes = Axes.X;
             Padding = new MarginPadding { Vertical = 10 };
-            InternalChild = space = new Container();
+            InternalChild = space = new Container { Children = new Drawable[] { faces, NoteLayer, labels, TopLayer } };
         }
 
         [BackgroundDependencyLoader]
@@ -71,7 +88,7 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
                 }
             }
 
-            rebuild();
+            Rebuild();
         }
 
         // Bound copies of the settings, kept so they keep following the config while the preview is shown.
@@ -80,23 +97,30 @@ namespace osu.Game.Rulesets.Keyboard.Configuration
         private void watch<T>(KeyboardRulesetSetting setting)
         {
             var bindable = config.GetBindable<T>(setting);
-            bindable.BindValueChanged(_ => Scheduler.AddOnce(rebuild));
+            bindable.BindValueChanged(_ => Scheduler.AddOnce(change));
             bindables.Add(bindable);
         }
 
-        private void rebuild()
+        private void change()
         {
-            var layout = KeyboardLayout.Create(config.Get<KeyboardLayoutType>(KeyboardRulesetSetting.Layout));
+            Rebuild();
+            Changed?.Invoke();
+        }
+
+        protected virtual void Rebuild()
+        {
+            var layout = Layout = KeyboardLayout.Create(config.Get<KeyboardLayoutType>(KeyboardRulesetSetting.Layout));
             bool highlightHomeRow = config.Get<bool>(KeyboardRulesetSetting.HighlightHomeRow);
 
             Style = KeyStyle.FromConfig(config);
 
             space.Size = new Vector2(layout.Width, layout.Height) * KeyboardPlayfield.KEY_SIZE;
-            space.Children = layout.Decorations.Select(d => (Drawable)new KeyBackground(d, layout, Style))
+            faces.Children = layout.Decorations.Select(d => new KeyBackground(d, layout, Style))
                                    .Concat(layout.Keys.Select(k => new KeyBackground(k, layout, highlightHomeRow, true, Style)))
-                                   .Concat(layout.Decorations.Select(d => (Drawable)new KeyLabel(d, layout)))
-                                   .Concat(layout.Keys.Select(k => new KeyLabel(k, layout, highlightHomeRow)))
                                    .ToArray();
+            labels.Children = layout.Decorations.Select(d => new KeyLabel(d, layout, Style))
+                                    .Concat(layout.Keys.Select(k => new KeyLabel(k, layout, highlightHomeRow, true, Style)))
+                                    .ToArray();
         }
 
         protected override void Update()
