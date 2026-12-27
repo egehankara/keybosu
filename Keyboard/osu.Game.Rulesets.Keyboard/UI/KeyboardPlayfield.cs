@@ -202,19 +202,27 @@ namespace osu.Game.Rulesets.Keyboard.UI
 
         /// <summary>
         /// Hits the note closest in time on a key next to <paramref name="pressed"/>, for one step less than its own key gives.
-        /// Returns whether there was one.
+        /// Returns whether the press was used: it hit a note, or it was only the rest of an earlier press and must hit nothing.
         /// </summary>
         public bool HitNeighbourOf(KeyboardAction pressed)
         {
             if (exactKeys)
                 return false;
 
-            var note = HitObjectContainer.AliveObjects.OfType<DrawableKeyboardHitObject>()
-                                         .Where(n => n.NeighbourResult != HitResult.None && Layout.AreNeighbours(pressed, n.HitObject.Key))
-                                         .MinBy(n => Math.Abs(n.TimeOffset));
+            var notes = HitObjectContainer.AliveObjects.OfType<DrawableKeyboardHitObject>().ToList();
 
-            note?.HitByNeighbour();
-            return note != null;
+            if (notes.Any(n => n.IsCorrectedBy(pressed)))
+                return true;
+
+            // The finger that just hit a key brushed the one next to it. Only a note due right now (a chord) can be meant.
+            bool brushed = notes.Any(n => n.WasJustHit && Layout.AreNeighbours(pressed, n.HitObject.Key));
+
+            var note = notes.Where(n => Layout.AreNeighbours(pressed, n.HitObject.Key))
+                            .Where(n => n.NeighbourResult == HitResult.Ok || (!brushed && n.NeighbourResult == HitResult.Meh))
+                            .MinBy(n => Math.Abs(n.TimeOffset));
+
+            note?.HitByNeighbour(pressed);
+            return note != null || brushed;
         }
 
         private void onNewResult(DrawableHitObject judgedObject, JudgementResult result)

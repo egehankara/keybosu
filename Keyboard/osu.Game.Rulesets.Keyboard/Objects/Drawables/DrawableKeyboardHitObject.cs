@@ -8,6 +8,8 @@ using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Input.Bindings;
 using osu.Framework.Input.Events;
+using osu.Game.Rulesets.Judgements;
+using osu.Game.Rulesets.Keyboard.Scoring;
 using osu.Game.Rulesets.Keyboard.UI;
 using osu.Game.Rulesets.Objects.Drawables;
 using osu.Game.Rulesets.Scoring;
@@ -156,8 +158,31 @@ namespace osu.Game.Rulesets.Keyboard.Objects.Drawables
             if (HitObject.HitWindows.ResultFor(TimeOffset) == HitResult.Miss && playfield.HitNeighbourOf(e.Action))
                 return true;
 
+            // Both keys went down together: the note's own one counts. Checked by time, not by whether the slip is judged
+            // yet, so a replay gives the same result at any frame rate.
+            if (slip != null && Time.Current - slip.Value.Time <= SAME_PRESS)
+                slip = null;
+
             return UpdateResult(true);
         }
+
+        /// <summary>
+        /// Keys pressed at most this far apart, in ms, are one press by a finger that landed on both. It is also how long
+        /// a slip waits for the note's own key before it is judged.
+        /// </summary>
+        public const double SAME_PRESS = 30;
+
+        /// <summary>The press on a neighbouring key that hit this note, or null.</summary>
+        private (KeyboardAction Key, double Time, HitResult Result)? slip;
+
+        /// <summary>Whether a neighbouring key hit this note and a press on its own key now would only correct that.</summary>
+        public bool IsCorrectedBy(KeyboardAction pressed)
+            => slip != null && Judged && pressed == HitObject.Key && TimeOffset <= HitObject.HitWindows.WindowFor(HitResult.Meh);
+
+        /// <summary>Whether this note was hit with its own key so recently that a key next to it now belongs to the same press.</summary>
+        public bool WasJustHit => IsHit && slip == null && Time.Current - Result.TimeAbsolute <= SAME_PRESS;
+
+        protected override JudgementResult CreateResult(Judgement judgement) => new KeyboardJudgementResult(HitObject, judgement);
 
         /// <summary>How late it is for this note, in ms (negative: early).</summary>
         public double TimeOffset => Time.Current - HitObject.StartTime;
@@ -171,7 +196,7 @@ namespace osu.Game.Rulesets.Keyboard.Objects.Drawables
             get
             {
                 // Like UpdateResult: nothing is judged while rewinding.
-                if (Judged || Time.Elapsed < 0)
+                if (Judged || slip != null || Time.Elapsed < 0)
                     return HitResult.None;
 
                 switch (HitObject.HitWindows.ResultFor(TimeOffset))
@@ -188,7 +213,7 @@ namespace osu.Game.Rulesets.Keyboard.Objects.Drawables
             }
         }
 
-        public void HitByNeighbour() => ApplyResult(NeighbourResult);
+        public void HitByNeighbour(KeyboardAction pressed) => slip = (pressed, Time.Current, NeighbourResult);
 
         public void OnReleased(KeyBindingReleaseEvent<KeyboardAction> e)
         {
@@ -196,6 +221,23 @@ namespace osu.Game.Rulesets.Keyboard.Objects.Drawables
 
         protected override void CheckForResult(bool userTriggered, double timeOffset)
         {
+            // Rewound to before the slip.
+            if (slip != null && Time.Current < slip.Value.Time)
+                slip = null;
+
+            if (slip != null)
+            {
+                if (Time.Current - slip.Value.Time > SAME_PRESS)
+                {
+                    ((KeyboardJudgementResult)Result).SlipOffset = slip.Value.Time - HitObject.StartTime;
+                    ApplyResult(slip.Value.Result);
+                }
+
+                return;
+            }
+
+            ((KeyboardJudgementResult)Result).SlipOffset = null;
+
             if (!userTriggered)
             {
                 if (!HitObject.HitWindows.CanBeHit(timeOffset))
@@ -220,6 +262,14 @@ namespace osu.Game.Rulesets.Keyboard.Objects.Drawables
             {
                 case ArmedState.Hit:
                     this.ScaleTo(1.25f, 250, Easing.OutQuint);
+
+                    // Hit from the key next to it: the square slips towards that key, which shows why it was not a Great.
+                    if (slip != null)
+                    {
+                        var towards = playfield.Layout[slip.Value.Key].Centre - playfield.Layout[HitObject.Key].Centre;
+                        this.MoveToOffset(towards * KeyboardPlayfield.KEY_SIZE * 0.4f, 250, Easing.OutQuint);
+                    }
+
                     this.FadeOut(250, Easing.OutQuint).Expire();
                     break;
 

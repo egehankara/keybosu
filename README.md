@@ -21,6 +21,7 @@ Every osu! beatmap you already have works: it is converted automatically.
 - A square grows inside a key. **Press that key when the square fills it.** The square brightens as the moment comes
   and is brightest exactly on time; if it starts to fade, you are late.
 - Hit a key **right next to it** by mistake? It still counts, one step lower: Ok instead of Great, Meh instead of Ok.
+  The square slips towards the key you pressed. Touching both keys at once counts as the right one.
 - **Follow points** lead from each note to the next, like in osu!. They use your skin.
 - **Spinners** become a hold on the Space bar: keep Space down until the spinner ends.
 - Notes land near where they were in the original map: the top of the screen is the top letter row, the left is the left.
@@ -160,6 +161,7 @@ büyür; kare tuşu doldurduğu anda o tuşa basarsın. Elindeki bütün osu! ha
 - **Nasıl oynanır:** Kare dolarken parlar ve tam zamanında en parlak hâline gelir; solmaya başladıysa geç kaldın.
   Follow point'ler bir notadan sonrakine yol gösterir. Spinner'larda Boşluk tuşuna basılı tutarsın. Yanlışlıkla hemen
   yandaki tuşa basarsan nota yine sayılır, ama bir kademe düşük: Great yerine Ok, Ok yerine Meh.
+  İki tuşa birden değersen doğru tuş sayılır.
 - **Modlar:** osu!'daki modlar aynı gruplarda (Easy, Hard Rock, Double Time, Nightcore, Hidden, Sudden Death...).
   keybosu!'ya özel olanlar: **Original Density** (haritanın bütün notaları), **Exact Keys** (yandaki tuşlar
   sayılmaz), **Left Hand / Right Hand** (tek elle), **Home Row** (sadece parmakların durduğu sekiz tuş) ve **Mirror**.

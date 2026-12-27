@@ -23,6 +23,7 @@ using osu.Game.Rulesets.Difficulty;
 using osu.Game.Rulesets.Keyboard.Beatmaps;
 using osu.Game.Rulesets.Keyboard.Configuration;
 using osu.Game.Rulesets.Keyboard.Mods;
+using osu.Game.Rulesets.Keyboard.Scoring;
 using osu.Game.Rulesets.Keyboard.UI;
 using osu.Game.Rulesets.Mods;
 using osu.Game.Rulesets.Scoring;
@@ -122,6 +123,8 @@ namespace osu.Game.Rulesets.Keyboard
             => variant == EDITOR_VARIANT
                 ? Array.Empty<KeyBinding>()
                 : KeyboardLayout.AllBindableKeys.Select(k => new KeyBinding(k.Key, k.Action));
+
+        public override ScoreProcessor CreateScoreProcessor() => new KeyboardScoreProcessor(this);
 
         // Everything else would show up on the results screen as an always-empty column. Miss is always included by osu!.
         public override IEnumerable<HitResult> GetValidHitResults() => new[] { HitResult.Great, HitResult.Ok, HitResult.Meh };

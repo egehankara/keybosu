@@ -4,6 +4,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
+using osu.Framework.Input.Bindings;
 using osu.Game.Beatmaps;
 using osu.Game.Replays;
 using osu.Game.Rulesets.Judgements;
@@ -101,6 +102,61 @@ namespace osu.Game.Rulesets.Keyboard.Tests
             => play(new[] { (KeyboardAction.W, due), (KeyboardAction.D, due + 90) },
                 new[] { (KeyboardAction.E, due + 80) },
                 new[] { HitResult.Miss, HitResult.Ok });
+
+        [TestCase(0, HitResult.Great)]
+        [TestCase(-80, HitResult.Ok)]
+        public void TestTouchingBothKeysCountsAsTheRightKey(double offset, HitResult expected)
+            => play(new[] { (KeyboardAction.W, due) }, new[] { (KeyboardAction.E, due + offset), (KeyboardAction.W, due + offset + 15) }, new[] { expected });
+
+        [Test]
+        public void TestPressingTheRightKeyLaterDoesNotUndoTheSlip()
+            => play(new[] { (KeyboardAction.W, due) }, new[] { (KeyboardAction.E, due - 40), (KeyboardAction.W, due + 10) }, new[] { HitResult.Ok });
+
+        [Test]
+        public void TestCorrectingASlipLeavesTheNextNotesAlone()
+            => play(new[] { (KeyboardAction.W, due), (KeyboardAction.Q, due + 140) },
+                new[] { (KeyboardAction.E, due), (KeyboardAction.W, due + 60), (KeyboardAction.Q, due + 140) },
+                new[] { HitResult.Ok, HitResult.Great });
+
+        [Test]
+        public void TestBrushingAKeyDoesNotMissItsNextNote()
+        {
+            play(new[] { (KeyboardAction.W, due), (KeyboardAction.E, due + 300) },
+                new[] { (KeyboardAction.W, due), (KeyboardAction.E, due + 15), (KeyboardAction.E, due + 300) },
+                new[] { HitResult.Great, HitResult.Great });
+        }
+
+        [Test]
+        public void TestBrushingAKeyLeavesTheNextNoteAlone()
+            => play(new[] { (KeyboardAction.W, due), (KeyboardAction.D, due + 90) },
+                new[] { (KeyboardAction.W, due), (KeyboardAction.E, due + 15), (KeyboardAction.D, due + 90) },
+                new[] { HitResult.Great, HitResult.Great });
+
+        [Test]
+        public void TestSlipOnTheSecondNoteOfAChordStillCounts()
+            => play(new[] { (KeyboardAction.W, due), (KeyboardAction.R, due) },
+                new[] { (KeyboardAction.W, due), (KeyboardAction.E, due + 15) },
+                new[] { HitResult.Great, HitResult.Ok });
+
+        [Test]
+        public void TestSlipKeepsTheTimeOfThePress()
+        {
+            play(new[] { (KeyboardAction.W, due) }, new[] { (KeyboardAction.E, due - 20) }, new[] { HitResult.Ok });
+            AddAssert("20 ms early in the statistics", () => Player.ScoreProcessor.HitEvents.Single().TimeOffset, () => Is.EqualTo(-20).Within(1));
+        }
+
+        /// <summary>Space touches the bottom row, but is only for spinners.</summary>
+        [Test]
+        public void TestSpaceIsNoNeighbour()
+            => play(new[] { (KeyboardAction.V, due) }, new[] { (KeyboardAction.Space, due) }, new[] { HitResult.Miss });
+
+        /// <summary>The number row touches the top row, but is not part of the game.</summary>
+        [Test]
+        public void TestNumbersDoNothing()
+        {
+            var numbers = Enumerable.Range((int)InputKey.Number0, 10).Concat(Enumerable.Range((int)InputKey.Keypad0, 10)).Select(k => (InputKey)k);
+            Assert.That(new KeyboardRuleset().GetDefaultKeyBindings().SelectMany(b => b.KeyCombination.Keys), Has.None.AnyOf(numbers.Cast<object>().ToArray()));
+        }
 
         /// <summary>Presses exactly the given keys, each for 10 ms.</summary>
         private partial class ReplayingPlayer : TestPlayer
