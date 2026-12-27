@@ -114,7 +114,7 @@ namespace osu.Game.Rulesets.Keyboard
 
         public const string PROJECT_URL = "https://github.com/egehankara/keybosu";
 
-        /// <summary>keybosu!'s version, such as "1.0.1" (set in the csproj).</summary>
+        /// <summary>keybosu!'s version, such as "2.0.0" (set in the csproj).</summary>
         public static readonly string VERSION = typeof(KeyboardRuleset).Assembly.GetName().Version!.ToString(3);
 
         // Each action is bound to its own physical key, taken from the layout (including keys only some keyboards have).

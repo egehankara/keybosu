@@ -1,23 +1,35 @@
-<h1>
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-white.svg">
-    <img src="docs/images/logo-black.svg" alt="keybosu! logo" height="40">
+    <img src="docs/images/logo-black.svg" alt="keybosu! logo: a square frame with soft corners around a solid key" width="140">
   </picture>
-  keybosu!
-</h1>
+</p>
 
-**Your whole keyboard is the playfield.** keybosu! is a game mode (ruleset) for [osu!lazer](https://github.com/ppy/osu):
-coloured squares grow inside the keys of an on-screen keyboard, and you press each key the moment its square is full.
-Every osu! beatmap you already have works: it is converted automatically.
+<h1 align="center">keybosu!</h1>
 
-![keybosu! gameplay: coloured squares growing inside the keys of an on-screen keyboard, with follow points leading from one note to the next](docs/images/gameplay.webp)
+<p align="center">
+  <b>Your whole keyboard is the playfield.</b><br>
+  A ruleset for <a href="https://github.com/ppy/osu">osu!lazer</a>: squares grow inside the keys of an on-screen keyboard, and you press each key the moment its square is full.
+</p>
 
-**[Download the latest release](../../releases/latest)** · [Install](#install) · [Türkçe](#türkçe)
+<p align="center">
+  <b>English</b> · <a href="docs/readme/README.tr.md">Türkçe</a> · <a href="docs/readme/README.ru.md">Русский</a> · <a href="docs/readme/README.pl.md">Polski</a> · <a href="docs/readme/README.de.md">Deutsch</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.pt-br.md">Português (Brasil)</a> · <a href="docs/readme/README.ja.md">日本語</a> · <a href="docs/readme/README.ko.md">한국어</a> · <a href="docs/readme/README.zh.md">简体中文</a>
+</p>
 
-▶️ Watch it in action: [gameplay video](https://youtu.be/TPU9UsV1yOU) · [second video](https://youtu.be/KfI2sbvGv0E)
+<p align="center">
+  <a href="https://github.com/egehankara/keybosu/releases/latest"><img src="https://img.shields.io/github/v/release/egehankara/keybosu?label=download&color=c8102e" alt="Download the latest release"></a>
+  <a href="LICENCE"><img src="https://img.shields.io/badge/licence-MIT-555" alt="Licence: MIT"></a>
+  <img src="https://img.shields.io/badge/osu!lazer-2026.1026%2B-ff66aa" alt="For osu!lazer 2026.1026 and later">
+</p>
+
+<p align="center">
+  <img src="docs/images/gameplay.webp" alt="keybosu! gameplay: coloured squares growing inside the keys of an on-screen keyboard, with follow points leading from one note to the next">
+  <br><sub>Watch it on YouTube: <a href="https://youtu.be/TPU9UsV1yOU">gameplay video</a> · <a href="https://youtu.be/KfI2sbvGv0E">second video</a></sub>
+</p>
 
 ## How to play
 
+- Every osu! beatmap you already have works: it is converted automatically.
 - A square grows inside a key. **Press that key when the square fills it.** The square brightens as the moment comes
   and is brightest exactly on time; if it starts to fade, you are late.
 - Hit a key **right next to it** by mistake? It still counts, one step lower: Ok instead of Great, Meh instead of Ok.
@@ -60,7 +72,7 @@ Keys that a mod leaves without notes are drawn dim:
 
 ## Install
 
-1. Download `osu.Game.Rulesets.Keybosu.dll` from the [latest release](../../releases/latest).
+1. Download `osu.Game.Rulesets.Keybosu.dll` from the [latest release](https://github.com/egehankara/keybosu/releases/latest).
 2. Put it in the `rulesets` folder inside your osu!lazer data folder (create the folder if it is not there):
    - Windows: `%AppData%\osu\rulesets\`
    - Linux: `~/.local/share/osu/rulesets/`
@@ -111,12 +123,12 @@ Everything is translated into the 39 languages osu! supports and follows osu!'s 
 - If osu!lazer says the ruleset was disabled after a crash, install the latest release again.
 - Built for osu!lazer 2026.1026. After a big osu!lazer update the ruleset may need a new release.
 
-Found a bug or have an idea? [Open an issue](../../issues).
+Found a bug or have an idea? [Open an issue](https://github.com/egehankara/keybosu/issues).
 
 ## Translations
 
-The translations were first made with AI help, so some may read oddly. If you speak one of the languages, you can fix
-them on [Crowdin](https://crowdin.com/project/keybosu): no coding and no GitHub account needed.
+The translations were made with AI help, so some may read oddly. If you speak one of the languages and see a mistake,
+[open an issue](https://github.com/egehankara/keybosu/issues/new/choose) or send a pull request.
 
 ## For developers
 
@@ -149,7 +161,7 @@ every keyboard type, and check conversion, timing, follow points, translations a
 
 **Never renumber `KeyboardAction`** and never change `ShortName` (`keyboard`): osu!lazer stores key bindings, settings
 and scores under them. The English texts are in `Keyboard/osu.Game.Rulesets.Keyboard/Resources/Localisation/en.ini`;
-the other files there come from Crowdin, so please do not edit them in a pull request.
+the other files there are its translations.
 
 </details>
 
@@ -158,28 +170,3 @@ the other files there come from Crowdin, so please do not edit them in a pull re
 [MIT](LICENCE). The project layout and a few unchanged files come from the
 [osu! ruleset templates](https://github.com/ppy/osu-templates) by ppy Pty Ltd, also MIT (see [NOTICE](NOTICE)).
 keybosu! is a fan-made ruleset and is not affiliated with ppy.
-
----
-
-## Türkçe
-
-**keybosu!**, bütün klavyenin oyun alanı olduğu bir osu!lazer oyun modu. Ekrandaki klavyenin tuşlarında renkli kareler
-büyür; kare tuşu doldurduğu anda o tuşa basarsın. Elindeki bütün osu! haritaları otomatik olarak dönüştürülür.
-
-- **Nasıl oynanır:** Kare dolarken parlar ve tam zamanında en parlak hâline gelir; solmaya başladıysa geç kaldın.
-  Follow point'ler bir notadan sonrakine yol gösterir. Spinner'larda Boşluk tuşuna basılı tutarsın. Yanlışlıkla hemen
-  yandaki tuşa basarsan nota yine sayılır, ama bir kademe düşük: Great yerine Ok, Ok yerine Meh.
-  İki tuşa birden değersen doğru tuş sayılır.
-- **Modlar:** osu!'daki modlar aynı gruplarda (Easy, Hard Rock, Double Time, Nightcore, Hidden, Sudden Death...).
-  keybosu!'ya özel olanlar: **Original Density** (haritanın bütün notaları), **Exact Keys** (yandaki tuşlar
-  sayılmaz), **Left Hand / Right Hand** (tek elle), **Home Row** (sadece parmakların durduğu sekiz tuş) ve **Mirror**.
-- **Videolar:** [Oynanış videosu](https://youtu.be/TPU9UsV1yOU) · [İkinci video](https://youtu.be/KfI2sbvGv0E)
-- **Kurulum:** [Son sürümden](../../releases/latest) `osu.Game.Rulesets.Keybosu.dll` dosyasını indir, osu!lazer veri
-  klasöründeki `rulesets` klasörüne koy (Windows: `%AppData%\osu\rulesets\`, Linux: `~/.local/share/osu/rulesets/`),
-  oyunu yeniden başlat.
-- **Ayarlar:** Klavye düzeni (Türkçe Q ve F dahil 29 düzen), ekran merkezi, temel sıra vurgusu, isabet
-  dereceleri, follow point'ler ve yeni sürüm denetimi. Hepsi osu!'nun desteklediği 39 dile çevrili.
-- **Tuş görünümü:** Beş hazır skin var, editörde kendininkini de yapabilirsin. Tuşa tıkla; bütün tuşların, temel
-  sıranın ya da sadece o tuşun renklerini değiştir. Skinini kod olarak arkadaşınla paylaşabilirsin.
-- Özel rulesetler PP vermez. Çevirilerde hata görürsen [Crowdin](https://crowdin.com/project/keybosu) üzerinden
-  düzeltebilirsin.

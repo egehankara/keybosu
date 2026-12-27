@@ -12,7 +12,7 @@ namespace osu.Game.Rulesets.Keyboard.Localisation
     /// <summary>
     /// Every piece of text the ruleset shows. The language follows osu!lazer's own language setting and updates live.
     /// Translations live in <c>Resources/Localisation/&lt;language&gt;.ini</c> (one file per language, <c>key = text</c>);
-    /// <c>en.ini</c> is the source, the others are synced with Crowdin. Anything missing falls back to English.
+    /// <c>en.ini</c> is the source, the others are its translations. Anything missing falls back to English.
     /// </summary>
     public static class KeyboardStrings
     {
@@ -221,8 +221,8 @@ namespace osu.Game.Rulesets.Keyboard.Localisation
         }
 
         /// <summary>
-        /// Reads one translation file: <c>key = text</c> lines; <c>;</c> (or <c>#</c>) starts a comment. Use <c>;</c>: Crowdin reads <c>#</c> lines as texts.
-        /// Values may be wrapped in double quotes (Crowdin can export them that way).
+        /// Reads one translation file: <c>key = text</c> lines; <c>;</c> (or <c>#</c>) starts a comment.
+        /// Values may be wrapped in double quotes.
         /// </summary>
         public static Dictionary<string, string> Parse(string text, string fileName = "a translation file")
         {

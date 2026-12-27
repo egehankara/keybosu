@@ -335,7 +335,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
         [Test]
         public void TestTranslationFileFormat()
         {
-            // The forms Crowdin may export: BOM, ; comments, quoted values, empty (untranslated) values.
+            // Every form a file may have: BOM, ; comments, quoted values, empty (untranslated) values.
             var texts = KeyboardStrings.Parse("\uFEFF; comment\n# comment\nA = plain\nB = \"quoted \\\"x\\\"\"\nC =\n");
 
             Assert.That(texts["A"], Is.EqualTo("plain"));
@@ -357,7 +357,7 @@ namespace osu.Game.Rulesets.Keyboard.Tests
 
                     Assert.That(text, Is.Not.Null.And.Not.Empty, $"[{language}] is missing {key}");
 
-                    // Crowdin's INI parser cuts a value at ; or # (it reads the rest as a comment).
+                    // Many INI editors cut a value at ; or # (they read the rest as a comment).
                     Assert.That(text, Does.Not.Contain(";").And.Not.Contain("#"), $"[{language}] {key} contains ; or #");
                 }
             }

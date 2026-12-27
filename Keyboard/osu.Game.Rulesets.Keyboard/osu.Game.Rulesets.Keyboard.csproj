@@ -4,7 +4,7 @@
     <AssemblyName>osu.Game.Rulesets.Keybosu</AssemblyName>
     <AssemblyTitle>osu.Game.Rulesets.Keybosu</AssemblyTitle>
     <!-- keybosu!'s version, the one place it is set: the settings, bug reports and the check for new versions use it. -->
-    <Version>1.0.1</Version>
+    <Version>2.0.0</Version>
     <!-- For the call into SDL that opens web pages. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <OutputType>Library</OutputType>
